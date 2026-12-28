@@ -1,0 +1,116 @@
+# Tennis Commentary style
+
+This folder holds Tennis-only formatting. Shared Commentary rules still come from `../RULES.md` and `../config.json`. If a Tennis note conflicts with those files, follow the shared rules.
+
+## What this niche covers
+
+Faceless Tennis commentary, with WTA as the first fully specified board set. The same Tennis rules can cover ATP when the script is about men's tennis, using the same crop, clip, and audio rules.
+
+Main-star example: if 80% to 90% of a script is about Alex Eala, then 70% to 90% of visuals must feature Alex Eala.
+
+## Choose one style board per video
+
+Pick one of the 3 WTA style boards and stay with it for the whole video. Do not mix palettes mid-video.
+
+### Style 1. Hard-Court Broadcast
+
+- Board: [style1-hardcourt-broadcast.png](https://drive.google.com/file/d/11sQ8fJ3keCvGglqLGqoqPzE96lhORgsb/view)
+- ID: `11sQ8fJ3keCvGglqLGqoqPzE96lhORgsb`
+- Fonts: `Barlow Condensed ExtraBold` for headlines, `Inter` for supporting text
+- Colors:
+  - navy `#0A1628`
+  - court blue `#1B4D89`
+  - volt `#D4FF00`
+- Use when the video should feel like a clean night-match broadcast package.
+
+### Style 2. Modern WTA Dark and Volt
+
+- Board: [style2-wta-dark-volt.png](https://drive.google.com/file/d/11KItrRul9-71GKe8ECnhocsnWifLg9-7/view)
+- ID: `11KItrRul9-71GKe8ECnhocsnWifLg9-7`
+- Fonts: `Montserrat ExtraBold` for headlines, `DM Sans` for supporting text
+- Colors:
+  - plum `#0F0B1A`
+  - deep plum `#1E1136`
+  - violet `#7C3AED`
+  - volt `#C8FF00`
+- Use when the video should feel modern, sharp, and social-first.
+
+### Style 3. Editorial Clay and Slate
+
+- Board: [style3-editorial-clay.png](https://drive.google.com/file/d/1cYOmvCW4MDJjFkGN83q7Z6Z6V3_-zq7b/view)
+- ID: `1cYOmvCW4MDJjFkGN83q7Z6Z6V3_-zq7b`
+- Fonts: `Oswald Bold` for headlines, `Plus Jakarta Sans` for supporting text
+- Colors:
+  - slate `#141210`
+  - clay `#C85A32`
+  - off-white `#F5F0E8`
+- Extra: paper article callout card
+- Use when the video should feel like a magazine or clay-court feature.
+
+Style boards folder: [style-boards](https://drive.google.com/drive/folders/1MuO9PmFbcTh_RkAigXl-c86NtZkQHzCz) (`1MuO9PmFbcTh_RkAigXl-c86NtZkQHzCz`)
+
+## Typography rules
+
+- Headlines and punchlines: condensed or bold ALL-CAPS from the chosen board.
+- Supporting labels: the board's secondary font.
+- Punchline emphasis text may use the board accent color: volt, violet, or clay.
+- No narration captions.
+- No speaker name tags.
+- Lower-third text is a short fact, ranking, score, or punchline.
+
+## Clip framing
+
+Use framing when a raw clip needs a designed background, especially speaking clips and vertical social clips.
+
+Benchmarks, not closed templates:
+
+- Polaroid / photo frame: [framing-over-clips-1.mp4](https://drive.google.com/file/d/1ia7z5ZOTWxgWiuWH3upl314wBvYcNxS5/view) (`1ia7z5ZOTWxgWiuWH3upl314wBvYcNxS5`)
+- Speaking / podcast frame: [framing-over-clips-2.mp4](https://drive.google.com/file/d/1rZOhA8TE5CVt2UlUVYuv5ry0OA58dmDz/view) (`1rZOhA8TE5CVt2UlUVYuv5ry0OA58dmDz`)
+- Blurred-mirror vertical frame: [framing-over-clips-3.mp4](https://drive.google.com/file/d/1yGRcHxujcdX2eoPyRYzrWGTsNzuDbgWe/view) (`1yGRcHxujcdX2eoPyRYzrWGTsNzuDbgWe`)
+
+Tennis framing notes:
+
+- Keep the player's face and hitting arm inside the frame after the 12% to 20% crop.
+- If a speaking clip needs more than 6 seconds of audio, break the screen with a related still, score graphic, or B-roll of the same player. Audio may continue up to 12 seconds.
+- Vertical TikTok, Instagram, or fan clips should use the blurred-mirror portrait treatment or a fresh frame at the same quality bar.
+- Recolor frames and backgrounds to the chosen Tennis board. Do not keep a sample's original palette if it fights the board.
+
+## Tennis recreations to study
+
+These are Tennis-specific quality recreations of shared explainer samples.
+
+- [eala-explainer-sample-2-10s.mp4](https://drive.google.com/file/d/19sQkqnBi0UmEqKthZO9iaIJbWne8S14H/view) (`19sQkqnBi0UmEqKthZO9iaIJbWne8S14H`): 10s Alex Eala recreation of Explainer Sample 2. 1080p, 30 fps. Court-level slow-mo forehand, neon yellow trace, then a 3x2 dark forest green grid.
+- [eala-hitlist-sample-3.mp4](https://drive.google.com/file/d/1WXwCe1xSx-T06SSTj4pRjS10PBlN8DN0/view) (`1WXwCe1xSx-T06SSTj4pRjS10PBlN8DN0`): 3.2s Alex Eala recreation of Explainer Sample 3. 1080p, 30 fps. Five WTA wins: Iga Swiatek, Madison Keys, Naomi Osaka, Elina Svitolina, Clara Tauson. Aligned eyes, distressed red eye-censor wipe, `A LONG LINE OF` / `VICTIMS`.
+
+Recreations folder: [recreations](https://drive.google.com/drive/folders/1KQmcfxTy3m2vLg4Wie4iP099w9DiVuWa) (`1KQmcfxTy3m2vLg4Wie4iP099w9DiVuWa`)
+
+The shared explainer samples may run shorter than these recreations. Follow the shared 6-second clip rule for sourced footage. A designed graphic sequence may run as long as the narration beat needs, as long as any real clip inside it still obeys Content ID safety.
+
+## Tennis real-clip sourcing playbook
+
+1. Read the title and decide whether a big name in the title is clickbait or real to the angle.
+2. Match tone: positive rise, or negative / questioning collapse, rivalry, or doubt.
+3. Search X, TikTok, Instagram, and Facebook first for:
+   - the player speaking
+   - a coach, analyst, or podcast host speaking
+   - raw crowd or fan emotion
+   - unseen practice, tunnel, or courtside moments
+4. Use YouTube only after that social search, and still skip news channels.
+5. Prefer exact match or event footage when the narration names a specific match, shot, or result.
+6. During general commentary about the main star, use B-roll or photos of that star.
+7. If the video is made 1 to 2 days early, blend older clips of the same player or rivalry so the cut still feels current.
+8. Opening clip: choose the best available Tennis clip for the hook. Rotate among speaking clip, fan emotion, match moment, or a custom explainer. Do not pick at random.
+9. After a key narration line, insert a real clip if someone says that same idea.
+10. On crowd or atmosphere words, drop a 2 to 3 second real ambient burst from Tennis footage.
+11. Protect the curiosity gap. Do not reveal the deeper reason in the first tease.
+
+## Tennis visual matching
+
+- Cut on the exact spoken phrase: player name, score, set, ranking, rivalry, or emotion.
+- If the script is 80% to 90% about one player, 70% to 90% of visuals show that player.
+- Do not cover a Tennis narration beat with unrelated sport footage.
+
+## Drive home
+
+- WTA Tennis niche: [wta-tennis](https://drive.google.com/drive/folders/1j-5d0HoTJgRCzLNSUXP7lQhSx0K2wa89) (`1j-5d0HoTJgRCzLNSUXP7lQhSx0K2wa89`)
+- Full link list: `RESOURCES.md`

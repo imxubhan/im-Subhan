@@ -1,0 +1,61 @@
+{
+  "title": "Example Tennis commentary plan",
+  "sport": "tennis",
+  "duration_sec": 180,
+  "retention": {
+    "effort_first_30s_percent": 70,
+    "effort_first_2min_percent": 20,
+    "effort_rest_percent": 10,
+    "save_strong_clip_for_end": false
+  },
+  "audio": {
+    "background_music": false,
+    "stock_sfx": false,
+    "narration_lufs": -16,
+    "ambient_bursts": [
+      {"start": 4.2, "duration_sec": 2.4, "source": "real-crowd-footage"}
+    ]
+  },
+  "text": {
+    "narration_captions": false,
+    "speaker_name_tags": false
+  },
+  "clips": [
+    {
+      "id": "open-speak-1",
+      "source_id": "social-clip-a",
+      "start": 1.8,
+      "duration_sec": 5.5,
+      "speaking": true,
+      "screen_break": false,
+      "crop_percent": 15,
+      "faces_saved": true,
+      "logo_blurred_if_needed": true,
+      "mirrored": true
+    },
+    {
+      "id": "match-broll-1",
+      "source_id": "match-clip-b",
+      "start": 8.0,
+      "duration_sec": 4.0,
+      "speaking": false,
+      "screen_break": false,
+      "crop_percent": 14,
+      "faces_saved": true,
+      "logo_blurred_if_needed": true,
+      "mirrored": false
+    },
+    {
+      "id": "speak-break-1",
+      "source_id": "podcast-clip-c",
+      "start": 14.0,
+      "duration_sec": 11.0,
+      "speaking": true,
+      "screen_break": true,
+      "crop_percent": 18,
+      "faces_saved": true,
+      "logo_blurred_if_needed": true,
+      "mirrored": true
+    }
+  ]
+}
