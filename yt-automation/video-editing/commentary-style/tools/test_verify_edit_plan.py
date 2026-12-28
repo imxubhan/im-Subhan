@@ -87,6 +87,27 @@ class VerifyEditPlanTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("Synthetic sound effects", result.stdout)
 
+    def test_cartoon_graphic_fails(self) -> None:
+        plan = copy.deepcopy(self.plan)
+        plan["text"]["literal_cartoon_replacing_real_footage"] = True
+        result = run_plan(plan)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("cartoon", result.stdout)
+
+    def test_generic_venue_padding_fails(self) -> None:
+        plan = copy.deepcopy(self.plan)
+        plan["visual"]["generic_venue_padding"] = True
+        result = run_plan(plan)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("generic venue", result.stdout)
+
+    def test_muted_real_ambient_fails(self) -> None:
+        plan = copy.deepcopy(self.plan)
+        plan["audio"]["keep_real_clip_ambient_audio"] = False
+        result = run_plan(plan)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("ambient audio", result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

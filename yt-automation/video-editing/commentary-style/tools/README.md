@@ -46,7 +46,10 @@ A passing plan must:
 
 - lock a fact-locked beat sheet and audit sourced frames before editing
 - use no background music and no stock or synthetic sound effects
+- keep the real clip's ambient audio unmuted
 - take ambient bursts only from the real audio of the footage on screen
+- use no cartoon or icon graphics in place of real footage
+- use no generic venue padding and no crude flat-box framing
 - use no narration captions, speaker name tags, or text-box / badge spam
 - copy every on-screen number verbatim from the script or a verified source
 - keep standard clips at 6 seconds or less

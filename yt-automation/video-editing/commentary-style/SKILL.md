@@ -169,6 +169,7 @@ Main-star visual share:
 - If 80% to 90% of a script is about one main star, 70% to 90% of visuals must feature that star.
 - Use exact match or event footage for specific moments.
 - Use general B-roll or photos of that star during general commentary.
+- Never pad the intro with generic dark stadium or venue shots when real clips or photos of the main star exist.
 
 Text and graphics:
 
@@ -177,6 +178,8 @@ Text and graphics:
 - No text-box or badge spam. Floating boxes, fact badges, and corner cards on most shots are disguised captions.
 - Most shots should be clean visuals with no floating card or box.
 - Reserve on-screen text and motion graphics for selective punchlines, key milestones, or real data moments. Do not repeat every narration phrase.
+- Motion graphics are only for stats, rankings, timelines, comparisons, and tactical or technical explainers.
+- Never generate a literal cartoon or icon graphic, such as drawing red and green balloons on a grid, for something that already exists in the real video or photos.
 - Every number, date, view count, ranking, or quote on screen must come verbatim from the script or a verified source. Never invent, round up, or inflate a stat.
 - Use niche-specific motion graphics, punchline emphasis text, lower-third text, and clip framing or backgrounds.
 - Lower-third text is a short fact, stat, or punchline. It is not a name tag and not a running caption.
@@ -188,6 +191,8 @@ Creative freedom:
 - Create original explainers, motion graphics, and framings at the same quality bar to fit the script.
 - Do not fall into a robotic alternating template, such as full-screen clip, then a bordered box on a stretched Gaussian-blurred background, every 3 to 5 seconds.
 - Do not default to stretched-blur padding on every non-16:9 asset.
+- Never slap crude plain colored boxes, such as thin white or green frames on a flat purple or solid background.
+- Default to clean full-frame footage, or use intentional broadcast-grade framing with depth and shadow as in the reference samples.
 - Vary clean full-frame shots, intentional framing styles, and purposeful motion graphics.
 
 Transitions and subscribe pop-ups are deprioritized. Keep cuts tight and clean.
@@ -221,8 +226,9 @@ Full visual specs are in `resources/DRIVE_SAMPLES.md`. Tennis breakdowns are in 
 
 ## Step 7. Audio mix
 
-- No background music.
-- No stock or synthetic sound effects of any kind, including fake crowd cheers, whooshes, risers, and hits.
+- No background music, including upbeat beds under the narration.
+- No stock or synthetic sound effects of any kind, including fake crowd cheers, whooshes, pops, risers, and hits.
+- Never mute the real clip's ambient audio.
 - Narration normalized to **-16 LUFS**. Use `tools/normalize_narration.py`.
 - Real speaking clips sit with the narration. Do not bury a speaking clip under the narrator.
 - Use only short 2 to 3 second bursts of real ambient sound from the footage on screen, placed on matching narration words. Ambient crowd or room sound may come only from that footage's recorded audio track.
@@ -233,11 +239,15 @@ These are the shortcuts that showed up in real tests. Do not take them.
 
 - Looping a programmatic box or badge overlay on every cut because it is easy in code. That turns overlays into disguised captions.
 - Defaulting to stretched Gaussian-blur padding on every non-16:9 image or clip.
+- Slapping crude plain colored boxes, such as thin white or green frames on a flat purple or solid background.
+- Generating a literal cartoon or icon graphic for something that already exists in the real video or photos.
+- Padding the intro with generic dark stadium or venue B-roll when real clips or photos of the main star exist.
 - Blindly auto-cropping without inspecting frames, which chops off heads or faces of secondary people.
 - Leaving broadcast score bugs, serve-speed boxes, or chyrons uncropped and unblurred.
 - Dropping generic on-court match clips during off-court stories, or showing a still photo when the narrator says "watch the clip."
 - Hallucinating or rounding stats on screen instead of copying them verbatim from the script.
-- Sneaking in synthetic or stock crowd cheers or other SFX instead of pulling real ambient audio from the footage.
+- Sneaking in upbeat background music, transition whoosh or pop SFX, or synthetic crowd cheers instead of keeping the real clip audio.
+- Muting the real clip's ambient audio.
 - Delivering the first render without inspecting extracted frames of every cut.
 
 If a step is easy to automate and hard to notice, inspect it by eye.
@@ -254,8 +264,9 @@ Do not deliver the first render.
    - every on-screen number, date, view count, ranking, or quote matches the script verbatim
    - the visual at that second matches the spoken phrase, including named details and "watch the clip" lines
    - reused source videos are mirrored or given a distinct visual treatment
-   - layouts vary; no robotic alternating template
-3. Listen to the mix. Confirm narration is at -16 LUFS and the audio has zero synthetic or stock SFX. Ambient sound must come from the footage on screen.
+   - layouts vary; no robotic alternating template, crude flat-box frames, or generic venue padding
+   - motion graphics are used only for stats, rankings, timelines, comparisons, or tactical explainers, never as cartoon stand-ins for real footage
+3. Listen to the mix. Confirm narration is at -16 LUFS, there is no background music, and the audio has zero synthetic or stock SFX, including whooshes and pops. Real clip ambient audio stays unmuted.
 4. Fix every failure, re-render, and inspect again. Only then deliver.
 
 ## Step 8. QA checklist before final export
@@ -276,14 +287,15 @@ Do not deliver the first render.
 - [ ] Reused source videos are mirrored or given a distinct visual treatment.
 - [ ] Named visual details appear on screen at the spoken second. "Watch the clip" lines show the actual video, not a still.
 - [ ] Off-court or viral narration is not covered with random on-court match B-roll.
-- [ ] If one star owns 80% to 90% of the script, that star owns 70% to 90% of the visuals.
+- [ ] If one star owns 80% to 90% of the script, that star owns 70% to 90% of the visuals. The intro is not padded with generic venue B-roll when real star footage exists.
 - [ ] No narration captions. No speaker name tags. No text-box or badge spam.
 - [ ] Most shots are clean visuals. On-screen text is reserved for selective punchlines, milestones, or real data.
+- [ ] Motion graphics are only for stats, rankings, timelines, comparisons, or tactical explainers. No cartoon or icon stand-in for real footage.
 - [ ] Every on-screen number, date, view count, ranking, or quote is verbatim from the script or a verified source.
-- [ ] Layouts vary. No robotic alternating template. No default stretched-blur padding on every non-16:9 asset.
-- [ ] No background music. No stock or synthetic sound effects.
+- [ ] Layouts vary. No robotic alternating template. No default stretched-blur padding. No crude flat-box framing.
+- [ ] No background music. No stock or synthetic sound effects, including whooshes and pops.
 - [ ] Narration is at -16 LUFS.
-- [ ] Ambient bursts are real audio from the footage on screen and last 2 to 3 seconds.
+- [ ] Real clip ambient audio stays unmuted. Ambient bursts are real audio from the footage on screen and last 2 to 3 seconds.
 - [ ] Graphics meet the Drive sample quality bar, including original designs made for this script.
 - [ ] `tools/verify_edit_plan.py` passes on the edit plan.
 - [ ] Frames or a contact sheet were extracted from every cut of the rendered video and visually inspected.

@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 NUMBER_RE = re.compile(r"\d[\d,]*(?:\.\d+)?(?:[kKmMbB]\+?)?")
-BAD_AMBIENT_MARKERS = ("stock", "sfx", "synthetic", "whoosh", "riser", "fake")
+BAD_AMBIENT_MARKERS = ("stock", "sfx", "synthetic", "whoosh", "pop", "riser", "fake")
 MAX_OVERLAY_SHARE = 0.4
 
 
@@ -82,6 +82,8 @@ def main() -> None:
         errors.append("Stock sound effects are not allowed.")
     if audio.get("synthetic_sfx") is not False:
         errors.append("Synthetic sound effects are not allowed.")
+    if audio.get("keep_real_clip_ambient_audio") is not True:
+        errors.append("Keep the real clip's ambient audio. Do not mute it.")
     if audio.get("narration_lufs") != -16:
         errors.append("Narration must be normalized to -16 LUFS.")
     for burst in audio.get("ambient_bursts", []):
@@ -103,12 +105,20 @@ def main() -> None:
         errors.append("Text-box or badge spam is not allowed.")
     if text.get("on_screen_stats_verbatim") is not True:
         errors.append("On-screen stats must be copied verbatim from the script or a verified source.")
+    if text.get("literal_cartoon_replacing_real_footage") is not False:
+        errors.append("Do not replace real footage with a literal cartoon or icon graphic.")
+
+    visual = plan.get("visual", {})
+    if visual.get("generic_venue_padding") is not False:
+        errors.append("Do not pad with generic venue B-roll when real star footage exists.")
 
     layout = plan.get("layout", {})
     if layout.get("robotic_alternating_template") is not False:
         errors.append("Robotic alternating layout templates are not allowed.")
     if layout.get("default_stretched_blur_padding") is not False:
         errors.append("Do not default to stretched-blur padding on every non-16:9 asset.")
+    if layout.get("crude_flat_box_framing") is not False:
+        errors.append("Crude flat-box framing is not allowed.")
 
     self_qa = plan.get("self_qa", {})
     if self_qa.get("frames_extracted_from_every_cut") is not True:
@@ -167,6 +177,14 @@ def main() -> None:
             "unrelated_match",
         }:
             errors.append(f"{clip_id}: do not cover off-court narration with random match B-roll.")
+        if clip.get("footage_kind") in {"generic_venue", "stock_venue"}:
+            errors.append(f"{clip_id}: generic venue or stock B-roll padding is not allowed.")
+        if clip.get("layout") == "crude_flat_box":
+            errors.append(f"{clip_id}: crude flat-box framing is not allowed.")
+        if clip.get("literal_cartoon_graphic") is True:
+            errors.append(f"{clip_id}: do not replace real footage with a literal cartoon or icon graphic.")
+        if clip.get("real_ambient_muted") is True:
+            errors.append(f"{clip_id}: do not mute the real clip's ambient audio.")
 
         if clip.get("floating_overlay") is True:
             overlay_count += 1

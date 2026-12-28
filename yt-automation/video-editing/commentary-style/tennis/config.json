@@ -113,6 +113,7 @@
     "textbox_badge_spam": false,
     "most_shots_clean_visuals": true,
     "on_screen_stats_must_be_verbatim": true,
+    "forbid_literal_cartoon_or_icon_replacing_real_footage": true,
     "punchline_emphasis": true,
     "lower_third_facts": true
   },
@@ -124,15 +125,19 @@
   "visual_matching": {
     "named_visual_detail_must_be_on_screen": true,
     "watch_the_clip_requires_video_not_still": true,
-    "forbid_unrelated_match_broll_on_off_court_narration": true
+    "forbid_unrelated_match_broll_on_off_court_narration": true,
+    "forbid_generic_venue_padding_when_star_footage_exists": true
   },
   "audio": {
+    "background_music": false,
     "stock_sfx": false,
     "synthetic_sfx": false,
+    "keep_real_clip_ambient_audio": true,
     "ambient_audio_only_from_shown_footage": true
   },
   "layout": {
     "robotic_alternating_template": false,
-    "default_stretched_blur_padding_on_every_non_16x9": false
+    "default_stretched_blur_padding_on_every_non_16x9": false,
+    "crude_flat_box_framing": false
   }
 }

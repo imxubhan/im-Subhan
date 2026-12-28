@@ -60,7 +60,8 @@ Full sample links are in `resources/DRIVE_SAMPLES.md`. Tennis links are in `tenn
 - 70% of editing effort goes to the first 30 seconds, 20% to the first 2 minutes, and 10% to the rest.
 - Real clips are the number-one driver.
 - Study the samples, lock a fact-locked beat sheet, and inspect sourced frames before cutting.
-- No background music. No stock or synthetic sound effects. No narration captions. No speaker name tags. No text-box spam.
+- No background music. No stock or synthetic sound effects. Keep real clip ambient audio. No narration captions. No speaker name tags. No text-box spam.
+- Motion graphics are only for stats, rankings, timelines, comparisons, and tactical explainers. Do not replace real footage with cartoon icons, generic venue padding, or crude flat-box frames.
 - Standard clips stay at 6 seconds or less. A speaking clip may reach 12 seconds only by breaking the screen.
 - Crop 12% to 20%, keep every person's face intact, clear all broadcast UI, and mirror reused clips or give them a distinct treatment.
 - Visuals match the spoken phrase at the same moment. On-screen numbers stay verbatim from the script.

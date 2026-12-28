@@ -60,6 +60,7 @@ Style boards folder: [style-boards](https://drive.google.com/drive/folders/1MuO9
 - Reserve on-screen text for selective punchlines, rankings, scores, or real data moments. Do not repeat every narration phrase.
 - Every number, date, view count, ranking, or quote on screen must come verbatim from the script or a verified source. Never invent, round up, or inflate a stat.
 - Lower-third text is a short fact, ranking, score, or punchline.
+- Motion graphics are only for stats, rankings, timelines, comparisons, and tactical or technical explainers. Never draw a cartoon or icon for something already in the real Tennis footage.
 
 ## Clip framing
 
@@ -79,6 +80,7 @@ Tennis framing notes:
 - If a speaking clip needs more than 6 seconds of audio, break the screen with a related still, score graphic, or B-roll of the same player. Audio may continue up to 12 seconds.
 - Vertical TikTok, Instagram, or fan clips may use the blurred-mirror portrait treatment or a fresh frame at the same quality bar. Do not default to stretched-blur padding on every non-16:9 asset.
 - Do not alternate full-screen clip and bordered blur-box every 3 to 5 seconds. Vary clean full-frame shots, intentional framing, and purposeful motion graphics.
+- Never slap crude plain colored boxes, such as thin white or green frames on a flat purple or solid background. Default to clean full-frame footage, or use broadcast-grade framing with depth and shadow.
 - Recolor frames and backgrounds to the chosen Tennis board. Do not keep a sample's original palette if it fights the board.
 - Whenever the same source video is reused in the same edit, mirror it horizontally or give that reuse a distinct visual treatment.
 
@@ -108,7 +110,7 @@ The shared explainer samples may run shorter than these recreations. Follow the 
 7. If the video is made 1 to 2 days early, blend older clips of the same player or rivalry so the cut still feels current.
 8. Opening clip: choose the best available Tennis clip for the hook. Rotate among speaking clip, fan emotion, match moment, or a custom explainer. Do not pick at random.
 9. After a key narration line, insert a real clip if someone says that same idea.
-10. On crowd or atmosphere words, drop a 2 to 3 second real ambient burst from the Tennis footage on screen. Do not add stock or synthetic crowd cheers.
+10. On crowd or atmosphere words, drop a 2 to 3 second real ambient burst from the Tennis footage on screen. Do not add stock or synthetic crowd cheers, whooshes, or pops. Never mute the real clip audio. Do not add background music.
 11. Protect the curiosity gap. Do not reveal the deeper reason in the first tease.
 
 ## Tennis visual matching
@@ -117,6 +119,7 @@ The shared explainer samples may run shorter than these recreations. Follow the 
 - When narration names a visual detail, such as a yellow wall or shiny Christmas letters, show that literal detail at that exact second.
 - When narration says "Watch the clip closely", show the actual video clip, not a still photo.
 - If the script is 80% to 90% about one player, 70% to 90% of visuals show that player.
+- Never pad the intro with generic dark stadium or venue shots when real clips or photos of that player exist.
 - Do not cover a Tennis narration beat with unrelated sport footage.
 - Do not drop random on-court match B-roll when the narration is describing an off-court or viral moment.
 

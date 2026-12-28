@@ -89,9 +89,11 @@
     "forbidden_sfx_examples": [
       "fake_crowd_cheers",
       "whooshes",
+      "pops",
       "risers",
       "hits"
     ],
+    "keep_real_clip_ambient_audio": true,
     "ambient_audio_only_from_shown_footage": true,
     "narration_lufs": -16,
     "allowed_sources": [
@@ -133,6 +135,7 @@
     "named_visual_detail_must_be_on_screen": true,
     "watch_the_clip_requires_video_not_still": true,
     "forbid_unrelated_match_broll_on_off_court_narration": true,
+    "forbid_generic_venue_padding_when_star_footage_exists": true,
     "transcription": "faster-whisper-word-level",
     "main_star_script_share_min_percent": 80,
     "main_star_script_share_max_percent": 90,
@@ -147,6 +150,14 @@
     "on_screen_text_only_for_selective_moments": true,
     "on_screen_stats_must_be_verbatim": true,
     "forbid_invented_rounded_or_inflated_stats": true,
+    "motion_graphics_only_for": [
+      "stats",
+      "rankings",
+      "timelines",
+      "comparisons",
+      "tactical_or_technical_explainers"
+    ],
+    "forbid_literal_cartoon_or_icon_replacing_real_footage": true,
     "allowed": [
       "niche_motion_graphics",
       "punchline_emphasis_text",
@@ -160,6 +171,8 @@
     "create_original_explainers_motion_and_framing": true,
     "robotic_alternating_template": false,
     "default_stretched_blur_padding_on_every_non_16x9": false,
+    "crude_flat_box_framing": false,
+    "default_to_clean_full_frame_or_broadcast_grade_framing": true,
     "vary_full_frame_framing_and_motion_graphics": true
   },
   "deprioritized": {
