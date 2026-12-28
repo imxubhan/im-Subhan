@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""Regression checks for verify_edit_plan.py."""
+
+from __future__ import annotations
+
+import copy
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+TOOLS = Path(__file__).resolve().parent
+VERIFIER = TOOLS / "verify_edit_plan.py"
+EXAMPLE = TOOLS / "example-edit-plan.json"
+
+
+def run_plan(plan: dict) -> subprocess.CompletedProcess[str]:
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as handle:
+        json.dump(plan, handle)
+        path = handle.name
+    try:
+        return subprocess.run(
+            [sys.executable, str(VERIFIER), path],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+    finally:
+        Path(path).unlink(missing_ok=True)
+
+
+class VerifyEditPlanTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.plan = json.loads(EXAMPLE.read_text(encoding="utf-8"))
+
+    def test_example_plan_passes(self) -> None:
+        result = subprocess.run(
+            [sys.executable, str(VERIFIER), str(EXAMPLE)],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("Edit plan passed", result.stdout)
+
+    def test_overlay_spam_fails(self) -> None:
+        plan = copy.deepcopy(self.plan)
+        for clip in plan["clips"]:
+            clip["floating_overlay"] = True
+        result = run_plan(plan)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("floating overlay", result.stdout)
+
+    def test_hallucinated_stat_fails(self) -> None:
+        plan = copy.deepcopy(self.plan)
+        plan["clips"][1]["on_screen_text"] = ["180K+ VIEWS"]
+        result = run_plan(plan)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("180K+", result.stdout)
+
+    def test_reuse_without_mirror_fails(self) -> None:
+        plan = copy.deepcopy(self.plan)
+        reused = copy.deepcopy(plan["clips"][0])
+        reused["id"] = "open-speak-reuse"
+        reused["start"] = 30.0
+        reused["mirrored"] = False
+        reused["distinct_visual_treatment"] = False
+        plan["clips"].append(reused)
+        result = run_plan(plan)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("mirrored", result.stdout)
+
+    def test_watch_clip_still_fails(self) -> None:
+        plan = copy.deepcopy(self.plan)
+        plan["clips"][1]["narration_says_watch_clip"] = True
+        plan["clips"][1]["media_type"] = "photo"
+        result = run_plan(plan)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("watch the clip", result.stdout)
+
+    def test_synthetic_sfx_fails(self) -> None:
+        plan = copy.deepcopy(self.plan)
+        plan["audio"]["synthetic_sfx"] = True
+        result = run_plan(plan)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Synthetic sound effects", result.stdout)
+
+    def test_cartoon_graphic_fails(self) -> None:
+        plan = copy.deepcopy(self.plan)
+        plan["text"]["literal_cartoon_replacing_real_footage"] = True
+        result = run_plan(plan)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("cartoon", result.stdout)
+
+    def test_generic_venue_padding_fails(self) -> None:
+        plan = copy.deepcopy(self.plan)
+        plan["visual"]["generic_venue_padding"] = True
+        result = run_plan(plan)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("generic venue", result.stdout)
+
+    def test_muted_real_ambient_fails(self) -> None:
+        plan = copy.deepcopy(self.plan)
+        plan["audio"]["keep_real_clip_ambient_audio"] = False
+        result = run_plan(plan)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("ambient audio", result.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()

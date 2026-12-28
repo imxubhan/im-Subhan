@@ -2,6 +2,12 @@
   "title": "Example Tennis commentary plan",
   "sport": "tennis",
   "duration_sec": 180,
+  "script": "World No. 15 steps up after 150,000 views. The crowd went wild as she spoke. A coach then explained the deeper reason.",
+  "verified_sources": [],
+  "workflow": {
+    "fact_locked_beat_sheet": true,
+    "source_frame_audit": true
+  },
   "retention": {
     "effort_first_30s_percent": 70,
     "effort_first_2min_percent": 20,
@@ -11,14 +17,37 @@
   "audio": {
     "background_music": false,
     "stock_sfx": false,
+    "synthetic_sfx": false,
+    "keep_real_clip_ambient_audio": true,
     "narration_lufs": -16,
     "ambient_bursts": [
-      {"start": 4.2, "duration_sec": 2.4, "source": "real-crowd-footage"}
+      {
+        "start": 4.2,
+        "duration_sec": 2.4,
+        "source": "real-crowd-footage",
+        "from_shown_footage": true
+      }
     ]
   },
   "text": {
     "narration_captions": false,
-    "speaker_name_tags": false
+    "speaker_name_tags": false,
+    "textbox_badge_spam": false,
+    "on_screen_stats_verbatim": true,
+    "literal_cartoon_replacing_real_footage": false
+  },
+  "visual": {
+    "generic_venue_padding": false
+  },
+  "layout": {
+    "robotic_alternating_template": false,
+    "default_stretched_blur_padding": false,
+    "crude_flat_box_framing": false
+  },
+  "self_qa": {
+    "frames_extracted_from_every_cut": true,
+    "every_cut_visually_inspected": true,
+    "first_render_delivered_without_inspection": false
   },
   "clips": [
     {
@@ -30,8 +59,16 @@
       "screen_break": false,
       "crop_percent": 15,
       "faces_saved": true,
+      "frames_checked_for_faces": true,
       "logo_blurred_if_needed": true,
-      "mirrored": true
+      "broadcast_ui_cleared": true,
+      "mirrored": true,
+      "layout": "full_frame",
+      "aspect": "16:9",
+      "floating_overlay": false,
+      "visual_matches_phrase": true,
+      "media_type": "video",
+      "on_screen_text": []
     },
     {
       "id": "match-broll-1",
@@ -42,8 +79,16 @@
       "screen_break": false,
       "crop_percent": 14,
       "faces_saved": true,
+      "frames_checked_for_faces": true,
       "logo_blurred_if_needed": true,
-      "mirrored": false
+      "broadcast_ui_cleared": true,
+      "mirrored": false,
+      "layout": "framed",
+      "aspect": "16:9",
+      "floating_overlay": true,
+      "visual_matches_phrase": true,
+      "media_type": "video",
+      "on_screen_text": ["NO. 15"]
     },
     {
       "id": "speak-break-1",
@@ -54,8 +99,16 @@
       "screen_break": true,
       "crop_percent": 18,
       "faces_saved": true,
+      "frames_checked_for_faces": true,
       "logo_blurred_if_needed": true,
-      "mirrored": true
+      "broadcast_ui_cleared": true,
+      "mirrored": true,
+      "layout": "full_frame",
+      "aspect": "9:16",
+      "floating_overlay": false,
+      "visual_matches_phrase": true,
+      "media_type": "video",
+      "on_screen_text": []
     }
   ]
 }

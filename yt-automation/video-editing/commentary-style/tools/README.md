@@ -1,6 +1,6 @@
 # Commentary tools
 
-These helpers support the Commentary rules. They do not add background music, stock sound effects, narration captions, or speaker name tags.
+These helpers support the Commentary rules. They do not add background music, stock or synthetic sound effects, narration captions, speaker name tags, or text-box spam.
 
 ## What you need
 
@@ -17,7 +17,7 @@ ffprobe -version
 
 ## Clip prep: crop, blur leftover logos, mirror
 
-Crop must stay between 12% and 20%. Faces must stay in frame. Blur any leftover logo or watermark. Mirror when the rules require it.
+Crop must stay between 12% and 20%. Every person's head and face must stay in frame, including secondary people. After crop, inspect the rendered frames. Blur any leftover logo, watermark, or broadcast UI. Mirror when the rules require it.
 
 ```bash
 python3 commentary-style/tools/ffmpeg_clip_prep.py input.mp4 output.mp4 --crop-percent 15
@@ -44,12 +44,27 @@ python3 commentary-style/tools/verify_edit_plan.py path/to/edit-plan.json
 
 A passing plan must:
 
-- use no background music and no stock sound effects
-- use no narration captions and no speaker name tags
+- lock a fact-locked beat sheet and audit sourced frames before editing
+- use no background music and no stock or synthetic sound effects
+- keep the real clip's ambient audio unmuted
+- take ambient bursts only from the real audio of the footage on screen
+- use no cartoon or icon graphics in place of real footage
+- use no generic venue padding and no crude flat-box framing
+- use no narration captions, speaker name tags, or text-box / badge spam
+- copy every on-screen number verbatim from the script or a verified source
 - keep standard clips at 6 seconds or less
 - allow a speaking clip up to 12 seconds only with a screen break
 - keep a 4 to 5 second break between clips from the same source
-- crop each clip 12% to 20%
+- crop each clip 12% to 20%, keep every face intact, and clear broadcast UI
+- mirror a reused source video or give it a distinct visual treatment
+- keep most shots free of floating overlays, and avoid robotic alternating layouts
 - put 70% of effort on the first 30 seconds and not save a strong clip for the end
+- extract and inspect frames from every cut, and not deliver the first unchecked render
 
 See `example-edit-plan.json` for the expected shape.
+
+Run the verifier tests with:
+
+```bash
+python3 commentary-style/tools/test_verify_edit_plan.py
+```

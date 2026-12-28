@@ -27,11 +27,12 @@ yt-automation/video-editing/
 ## How an AI editor should start
 
 1. Read this file and open `commentary-style/SKILL.md`.
-2. Follow the master skill from script and voiceover through export.
+2. Follow the study and work playbook, then the master skill from script and voiceover through export.
 3. Load `commentary-style/RULES.md` and `commentary-style/config.json`.
 4. Load the matching sport folder. For Tennis, that is `commentary-style/tennis/`.
-5. Use `commentary-style/resources/` for Drive sample lookup.
+5. Study `commentary-style/resources/` samples for restraint and pacing, not as a closed template list.
 6. Use `commentary-style/tools/` for clip prep, narration loudness, and plan checks.
+7. Extract frames from every cut and finish the mandatory self-QA in `commentary-style/SKILL.md` before delivery.
 
 ## How to add a future style
 

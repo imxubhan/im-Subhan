@@ -1,6 +1,6 @@
 {
   "style": "commentary",
-  "version": 2,
+  "version": 3,
   "description": "Shared Commentary editing parameters and guardrails for faceless YouTube commentary videos.",
   "sport_folders": ["tennis"],
   "future_sport_folders": ["nfl", "wnba", "f1"],
@@ -29,6 +29,18 @@
       "id": "1c8dgBECZ-9qtY8tPRFRlg4zW3hwL-mK8",
       "url": "https://drive.google.com/drive/folders/1c8dgBECZ-9qtY8tPRFRlg4zW3hwL-mK8"
     }
+  },
+  "workflow": {
+    "study_samples_before_editing": true,
+    "read_full_script_before_cutting": true,
+    "word_level_alignment_before_cutting": true,
+    "fact_locked_beat_sheet_before_sourcing": true,
+    "hunt_social_before_youtube_fallback": true,
+    "source_frame_audit_before_editing": true,
+    "clean_first_assembly": true,
+    "mandatory_pre_delivery_self_qa": true,
+    "extract_frames_from_every_cut": true,
+    "do_not_deliver_first_unchecked_render": true
   },
   "retention": {
     "effort_first_30s_percent": 70,
@@ -73,6 +85,16 @@
   "audio": {
     "background_music": false,
     "stock_sfx": false,
+    "synthetic_sfx": false,
+    "forbidden_sfx_examples": [
+      "fake_crowd_cheers",
+      "whooshes",
+      "pops",
+      "risers",
+      "hits"
+    ],
+    "keep_real_clip_ambient_audio": true,
+    "ambient_audio_only_from_shown_footage": true,
     "narration_lufs": -16,
     "allowed_sources": [
       "narration",
@@ -92,13 +114,28 @@
     "crop_percent_min": 12,
     "crop_percent_max": 20,
     "always_save_heads_and_faces": true,
+    "protect_every_person_in_frame": true,
+    "check_cropped_or_rendered_frames": true,
     "blur_leftover_logos_and_watermarks": true,
+    "clear_all_broadcast_overlays_and_ui": true,
+    "broadcast_ui_examples": [
+      "score_bugs",
+      "serve_speed_boxes",
+      "chyrons",
+      "clocks",
+      "corner_watermarks"
+    ],
     "mirror_to_avoid_copyright_claims": true,
-    "mirror_when_reusing_clip_in_same_video": true
+    "mirror_when_reusing_clip_in_same_video": true,
+    "reuse_requires_mirror_or_distinct_visual_treatment": true
   },
   "visual_matching": {
     "zero_latency_sync": true,
     "cut_to_exact_voiceover_phrase": true,
+    "named_visual_detail_must_be_on_screen": true,
+    "watch_the_clip_requires_video_not_still": true,
+    "forbid_unrelated_match_broll_on_off_court_narration": true,
+    "forbid_generic_venue_padding_when_star_footage_exists": true,
     "transcription": "faster-whisper-word-level",
     "main_star_script_share_min_percent": 80,
     "main_star_script_share_max_percent": 90,
@@ -108,6 +145,19 @@
   "text_and_graphics": {
     "narration_captions": false,
     "speaker_name_tags": false,
+    "textbox_badge_spam": false,
+    "most_shots_clean_visuals": true,
+    "on_screen_text_only_for_selective_moments": true,
+    "on_screen_stats_must_be_verbatim": true,
+    "forbid_invented_rounded_or_inflated_stats": true,
+    "motion_graphics_only_for": [
+      "stats",
+      "rankings",
+      "timelines",
+      "comparisons",
+      "tactical_or_technical_explainers"
+    ],
+    "forbid_literal_cartoon_or_icon_replacing_real_footage": true,
     "allowed": [
       "niche_motion_graphics",
       "punchline_emphasis_text",
@@ -118,7 +168,12 @@
   "creative_freedom": {
     "reference_samples_are_closed_template_list": false,
     "reference_samples_are_quality_benchmarks": true,
-    "create_original_explainers_motion_and_framing": true
+    "create_original_explainers_motion_and_framing": true,
+    "robotic_alternating_template": false,
+    "default_stretched_blur_padding_on_every_non_16x9": false,
+    "crude_flat_box_framing": false,
+    "default_to_clean_full_frame_or_broadcast_grade_framing": true,
+    "vary_full_frame_framing_and_motion_graphics": true
   },
   "deprioritized": {
     "transitions": true,
