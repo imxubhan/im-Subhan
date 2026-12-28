@@ -9,6 +9,7 @@
     "narration_only": true,
     "background_music": false,
     "stock_sfx": false,
+    "synthetic_sfx": false,
     "narration_captions": false
   },
   "folders": {

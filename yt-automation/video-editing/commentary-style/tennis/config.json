@@ -110,7 +110,29 @@
   "text": {
     "narration_captions": false,
     "speaker_name_tags": false,
+    "textbox_badge_spam": false,
+    "most_shots_clean_visuals": true,
+    "on_screen_stats_must_be_verbatim": true,
     "punchline_emphasis": true,
     "lower_third_facts": true
+  },
+  "picture_safety": {
+    "protect_every_person_in_frame": true,
+    "clear_all_broadcast_overlays_and_ui": true,
+    "reuse_requires_mirror_or_distinct_visual_treatment": true
+  },
+  "visual_matching": {
+    "named_visual_detail_must_be_on_screen": true,
+    "watch_the_clip_requires_video_not_still": true,
+    "forbid_unrelated_match_broll_on_off_court_narration": true
+  },
+  "audio": {
+    "stock_sfx": false,
+    "synthetic_sfx": false,
+    "ambient_audio_only_from_shown_footage": true
+  },
+  "layout": {
+    "robotic_alternating_template": false,
+    "default_stretched_blur_padding_on_every_non_16x9": false
   }
 }

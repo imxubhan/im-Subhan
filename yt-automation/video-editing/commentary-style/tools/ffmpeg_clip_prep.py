@@ -29,7 +29,9 @@ def parse_box(value: str) -> tuple[int, int, int, int]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Prepare a Commentary clip.")
+    parser = argparse.ArgumentParser(
+        description="Prepare a Commentary clip. After crop, inspect frames so no face or broadcast UI remains cut or visible."
+    )
     parser.add_argument("input")
     parser.add_argument("output")
     parser.add_argument("--crop-percent", type=float, required=True, help="Crop amount from 12 to 20.")

@@ -18,14 +18,14 @@ Tennis is the first sport. The shared rules in this folder apply to every Commen
 
 ## Quick start for an AI editor
 
-1. Read `SKILL.md` and follow its 8 steps in order.
+1. Read `SKILL.md` and follow the study and work playbook, then its 8 steps in order.
 2. Read `RULES.md` and `config.json` before planning any cut.
 3. If the video is Tennis, also read `tennis/STYLE.md`, `tennis/config.json`, and `tennis/RESOURCES.md`.
-4. Look up reference videos in `resources/samples.json`. Treat those 8 samples as quality benchmarks, not a closed template list.
-5. Transcribe the voiceover with word-level timing from `faster-whisper`.
-6. Plan real clips first. Real clips are the number-one engagement driver.
-7. Run `tools/verify_edit_plan.py` before export.
-8. Finish with the QA checklist in `SKILL.md`.
+4. Study the 8 reference videos in `resources/samples.json`. Treat them as quality benchmarks, not a closed template list.
+5. Read the full script, then transcribe the voiceover with word-level timing from `faster-whisper`. Lock literal visual cues and exact numbers into a beat sheet.
+6. Plan real clips first. Real clips are the number-one engagement driver. Audit sourced frames before editing.
+7. Assemble clean-first. Run `tools/verify_edit_plan.py` before export.
+8. Extract frames from every cut, inspect the render, fix failures, then finish with the QA checklist in `SKILL.md`.
 
 ## Quick start for a person
 
@@ -59,7 +59,9 @@ Full sample links are in `resources/DRIVE_SAMPLES.md`. Tennis links are in `tenn
 
 - 70% of editing effort goes to the first 30 seconds, 20% to the first 2 minutes, and 10% to the rest.
 - Real clips are the number-one driver.
-- No background music. No stock sound effects. No narration captions. No speaker name tags.
+- Study the samples, lock a fact-locked beat sheet, and inspect sourced frames before cutting.
+- No background music. No stock or synthetic sound effects. No narration captions. No speaker name tags. No text-box spam.
 - Standard clips stay at 6 seconds or less. A speaking clip may reach 12 seconds only by breaking the screen.
-- Crop 12% to 20%, save faces, blur leftover logos, and mirror when the rules say to.
-- Visuals match the spoken phrase at the same moment.
+- Crop 12% to 20%, keep every person's face intact, clear all broadcast UI, and mirror reused clips or give them a distinct treatment.
+- Visuals match the spoken phrase at the same moment. On-screen numbers stay verbatim from the script.
+- Extract frames from every cut and fix self-QA failures before delivery.

@@ -1,6 +1,6 @@
 # Tennis Commentary style
 
-This folder holds Tennis-only formatting. Shared Commentary rules still come from `../RULES.md` and `../config.json`. If a Tennis note conflicts with those files, follow the shared rules.
+This folder holds Tennis-only formatting. Shared Commentary rules still come from `../RULES.md` and `../config.json`. If a Tennis note conflicts with those files, follow the shared rules. Follow the study, work, and self-QA playbook in `../SKILL.md` before cutting Tennis footage.
 
 ## What this niche covers
 
@@ -56,6 +56,9 @@ Style boards folder: [style-boards](https://drive.google.com/drive/folders/1MuO9
 - Punchline emphasis text may use the board accent color: volt, violet, or clay.
 - No narration captions.
 - No speaker name tags.
+- No text-box or badge spam. Most Tennis shots should be clean visuals with no floating card or box.
+- Reserve on-screen text for selective punchlines, rankings, scores, or real data moments. Do not repeat every narration phrase.
+- Every number, date, view count, ranking, or quote on screen must come verbatim from the script or a verified source. Never invent, round up, or inflate a stat.
 - Lower-third text is a short fact, ranking, score, or punchline.
 
 ## Clip framing
@@ -70,10 +73,14 @@ Benchmarks, not closed templates:
 
 Tennis framing notes:
 
-- Keep the player's face and hitting arm inside the frame after the 12% to 20% crop.
+- Keep every person's head and face inside the frame after the 12% to 20% crop, including people standing next to the player. Also keep the hitting arm inside the frame.
+- After crop, check the actual cropped or rendered frames, or face bounding boxes. Do not ship a partial or beheaded face.
+- Crop or blur every leftover broadcast overlay: score bugs, serve-speed boxes, chyrons, clocks, and corner watermarks.
 - If a speaking clip needs more than 6 seconds of audio, break the screen with a related still, score graphic, or B-roll of the same player. Audio may continue up to 12 seconds.
-- Vertical TikTok, Instagram, or fan clips should use the blurred-mirror portrait treatment or a fresh frame at the same quality bar.
+- Vertical TikTok, Instagram, or fan clips may use the blurred-mirror portrait treatment or a fresh frame at the same quality bar. Do not default to stretched-blur padding on every non-16:9 asset.
+- Do not alternate full-screen clip and bordered blur-box every 3 to 5 seconds. Vary clean full-frame shots, intentional framing, and purposeful motion graphics.
 - Recolor frames and backgrounds to the chosen Tennis board. Do not keep a sample's original palette if it fights the board.
+- Whenever the same source video is reused in the same edit, mirror it horizontally or give that reuse a distinct visual treatment.
 
 ## Tennis recreations to study
 
@@ -101,14 +108,17 @@ The shared explainer samples may run shorter than these recreations. Follow the 
 7. If the video is made 1 to 2 days early, blend older clips of the same player or rivalry so the cut still feels current.
 8. Opening clip: choose the best available Tennis clip for the hook. Rotate among speaking clip, fan emotion, match moment, or a custom explainer. Do not pick at random.
 9. After a key narration line, insert a real clip if someone says that same idea.
-10. On crowd or atmosphere words, drop a 2 to 3 second real ambient burst from Tennis footage.
+10. On crowd or atmosphere words, drop a 2 to 3 second real ambient burst from the Tennis footage on screen. Do not add stock or synthetic crowd cheers.
 11. Protect the curiosity gap. Do not reveal the deeper reason in the first tease.
 
 ## Tennis visual matching
 
 - Cut on the exact spoken phrase: player name, score, set, ranking, rivalry, or emotion.
+- When narration names a visual detail, such as a yellow wall or shiny Christmas letters, show that literal detail at that exact second.
+- When narration says "Watch the clip closely", show the actual video clip, not a still photo.
 - If the script is 80% to 90% about one player, 70% to 90% of visuals show that player.
 - Do not cover a Tennis narration beat with unrelated sport footage.
+- Do not drop random on-court match B-roll when the narration is describing an off-court or viral moment.
 
 ## Drive home
 

@@ -2,7 +2,9 @@
 
 These 8 videos are examples and quality benchmarks. They are not a closed template list. Watch them, match the quality bar, and design fresh visuals for each script.
 
-Audio rule for every sample: replicate with narration only. No background music. No stock sound effects. No narration captions.
+Audio rule for every sample: replicate with narration only. No background music. No stock or synthetic sound effects. No narration captions.
+
+Study these samples for restraint, visual storytelling, pacing, and contrast. Do not copy one layout onto every shot.
 
 ## Drive folders
 
