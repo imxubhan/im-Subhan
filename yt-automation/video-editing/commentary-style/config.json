@@ -1,0 +1,138 @@
+{
+  "style": "commentary",
+  "version": 2,
+  "description": "Shared Commentary editing parameters and guardrails for faceless YouTube commentary videos.",
+  "sport_folders": ["tennis"],
+  "future_sport_folders": ["nfl", "wnba", "f1"],
+  "files": {
+    "skill": "SKILL.md",
+    "rules": "RULES.md",
+    "readme": "README.md",
+    "samples_manifest": "resources/samples.json",
+    "samples_catalog": "resources/DRIVE_SAMPLES.md"
+  },
+  "drive": {
+    "yt_projects_id": "1Fe1jyomSBiXBIqwOynl9Zt5pYEAlfy-l",
+    "yt_automation": {
+      "id": "1EvMFKvjB9Ur4r8pCIhA39YYndEvJG-k_",
+      "url": "https://drive.google.com/drive/folders/1EvMFKvjB9Ur4r8pCIhA39YYndEvJG-k_"
+    },
+    "video_editing": {
+      "id": "1Dk9os33mZkxdzLKlvl0hKFbdyxDqRicz",
+      "url": "https://drive.google.com/drive/folders/1Dk9os33mZkxdzLKlvl0hKFbdyxDqRicz"
+    },
+    "commentary": {
+      "id": "1eHxZ_MY9qZdLFJg_EuMTZncFLkaZPsdg",
+      "url": "https://drive.google.com/drive/folders/1eHxZ_MY9qZdLFJg_EuMTZncFLkaZPsdg"
+    },
+    "samples": {
+      "id": "1c8dgBECZ-9qtY8tPRFRlg4zW3hwL-mK8",
+      "url": "https://drive.google.com/drive/folders/1c8dgBECZ-9qtY8tPRFRlg4zW3hwL-mK8"
+    }
+  },
+  "retention": {
+    "effort_first_30s_percent": 70,
+    "effort_first_2min_percent": 20,
+    "effort_rest_percent": 10,
+    "save_strong_clip_for_end": false
+  },
+  "real_clips": {
+    "priority": 1,
+    "credible_voices": [
+      "ex-players",
+      "YouTubers",
+      "coaches",
+      "TV analysts",
+      "podcast hosts"
+    ],
+    "search_platforms": ["x", "tiktok", "instagram", "facebook", "youtube"],
+    "prefer_raw_social_over_youtube_highlights": true,
+    "avoid_news_channels": true,
+    "advance_video_lead_days_min": 1,
+    "advance_video_lead_days_max": 2,
+    "blend_older_clips_seamlessly": true,
+    "opening_rotation": "choose_from_available_clips_and_hook_fit",
+    "opening_rotation_random": false
+  },
+  "clip_selection": {
+    "steps": [
+      "judge_title_hook_clickbait_vs_real_angle",
+      "match_intention_and_tone",
+      "hard_search_primary_best_fit_across_all_social",
+      "fallback_only_after_hard_search_empty"
+    ],
+    "tones": ["positive", "negative_or_questioning"]
+  },
+  "intro": {
+    "insert_real_clip_after_matching_narration_line": true,
+    "ambient_burst_sec_min": 2,
+    "ambient_burst_sec_max": 3,
+    "protect_curiosity_gap": true,
+    "fallback_familiar_positive_clip_for_contrast": true
+  },
+  "audio": {
+    "background_music": false,
+    "stock_sfx": false,
+    "narration_lufs": -16,
+    "allowed_sources": [
+      "narration",
+      "real_speaking_clips",
+      "real_ambient_bursts_2_to_3s"
+    ]
+  },
+  "content_id": {
+    "standard_max_continuous_sec": 6,
+    "speaking_clip_max_audio_sec": 12,
+    "speaking_clip_requires_screen_break": true,
+    "same_source_back_to_back_forbidden": true,
+    "same_source_visual_break_sec_min": 4,
+    "same_source_visual_break_sec_max": 5
+  },
+  "picture_safety": {
+    "crop_percent_min": 12,
+    "crop_percent_max": 20,
+    "always_save_heads_and_faces": true,
+    "blur_leftover_logos_and_watermarks": true,
+    "mirror_to_avoid_copyright_claims": true,
+    "mirror_when_reusing_clip_in_same_video": true
+  },
+  "visual_matching": {
+    "zero_latency_sync": true,
+    "cut_to_exact_voiceover_phrase": true,
+    "transcription": "faster-whisper-word-level",
+    "main_star_script_share_min_percent": 80,
+    "main_star_script_share_max_percent": 90,
+    "main_star_visual_share_min_percent": 70,
+    "main_star_visual_share_max_percent": 90
+  },
+  "text_and_graphics": {
+    "narration_captions": false,
+    "speaker_name_tags": false,
+    "allowed": [
+      "niche_motion_graphics",
+      "punchline_emphasis_text",
+      "lower_third_text",
+      "clip_framing_and_backgrounds"
+    ]
+  },
+  "creative_freedom": {
+    "reference_samples_are_closed_template_list": false,
+    "reference_samples_are_quality_benchmarks": true,
+    "create_original_explainers_motion_and_framing": true
+  },
+  "deprioritized": {
+    "transitions": true,
+    "subscribe_popups": true,
+    "keep_cuts_tight_and_clean": true
+  },
+  "export": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "video_codec": "libx264",
+    "pixel_format": "yuv420p",
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "audio_channels": 2
+  }
+}

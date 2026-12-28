@@ -1,82 +1,50 @@
 # Video editing library
 
-This folder is a starter library for an AI video editor. The editor is a coding agent that edits video with code. It can read these files later and follow them.
+This folder holds editing skills for an AI video editor. The editor is a coding agent that edits video with code. It reads these files and follows them.
 
-The first style in the library is **Commentary**. It is written for faceless sports news and commentary, especially tennis, basketball, football, and racing. The same core rules also work for other commentary videos that are driven by a voiceover.
-
-The repo is public. These files use generic example names and results only. Do not add real channel names, links, IDs, or private details.
+The first finished style is **Commentary**. It lives in `commentary-style/`. Tennis is the first sport under that style. Later sports such as NFL, WNBA, and F1 can sit beside `tennis/` as their own folders.
 
 ## Folder layout
 
 ```
 yt-automation/video-editing/
-  README.md                 This guide
-  skills/                   Reusable editing techniques
-    opening-hook/
-    sync-visuals-to-voiceover/
-    pacing-and-cuts/
-    zooms-and-pans/
-    on-screen-text-and-captions/
-    name-tags-and-stat-graphics/
-    transitions/
-    music-sfx-and-ducking/
-    export-settings/
-  styles/
-    commentary/
-      STYLE.md              Readable Commentary style guide
-      config.json           Exact Commentary settings
-  samples/
-    commentary-30s/         A 30-second worked example
-      script.md
-      timeline.md
-      edit-plan.json
-      commentary-30s.mp4
-  renderer/                 Turns the sample plan into an MP4
-    render_sample.py
-    README.md
-    requirements.txt
+  README.md                         This index
+  commentary-style/
+    SKILL.md                        Master AI editor workflow
+    README.md                       Overview, folder map, and quick start
+    RULES.md                        Complete agreed Commentary rules
+    config.json                     Shared machine-readable parameters
+    resources/
+      DRIVE_SAMPLES.md              Catalog of the 8 shared reference videos
+      samples.json                  Machine-readable Drive manifest
+    tools/                          Clip prep, loudness, and edit-plan checks
+    tennis/
+      STYLE.md                      Tennis visual style and sourcing playbook
+      config.json                   Tennis palettes, fonts, boards, and Drive links
+      RESOURCES.md                  Tennis recreations and style boards
 ```
 
-Each skill lives in its own folder and has a `SKILL.md` file. That file starts with a short name and description, then gives clear steps and numbers.
+## How an AI editor should start
 
-## How an AI editor should use this library
+1. Read this file and open `commentary-style/SKILL.md`.
+2. Follow the master skill from script and voiceover through export.
+3. Load `commentary-style/RULES.md` and `commentary-style/config.json`.
+4. Load the matching sport folder. For Tennis, that is `commentary-style/tennis/`.
+5. Use `commentary-style/resources/` for Drive sample lookup.
+6. Use `commentary-style/tools/` for clip prep, narration loudness, and plan checks.
 
-1. Open this README and note the style the video needs. For now, that style is Commentary.
-2. Read `styles/commentary/STYLE.md` for the story shape and picture rules.
-3. Read `styles/commentary/config.json` for the exact numbers: durations, zoom amounts, font sizes, positions, and audio levels.
-4. Open the skill files listed in the style config when a step needs the full method.
-5. Write an edit plan before rendering. The plan should list shots, captions, name tags, stats, transitions, music, and sound effects on a timeline.
-6. Use `samples/commentary-30s/` as a model. Copy the shape, then replace the generic script with the new script.
-7. Export with the master settings in the style config, unless the job is only a small preview.
+## How to add a future style
 
-The voiceover is the clock. Picture, captions, and graphics follow the spoken words.
+1. Create a new folder next to `commentary-style/`, for example `listicle-style/`.
+2. Give it a master `SKILL.md`, a human `README.md`, a `RULES.md`, and a `config.json`.
+3. Add sport or niche folders only when that style needs them.
+4. Update this README so the new style is listed here.
 
-## Skills in this starter library
+## How to add a future sport under Commentary
 
-| Skill | What it covers |
-| --- | --- |
-| `opening-hook` | The first 3 seconds |
-| `sync-visuals-to-voiceover` | Lining picture and graphics up with speech |
-| `pacing-and-cuts` | Shot length and where to cut |
-| `zooms-and-pans` | Slow moves on still images |
-| `on-screen-text-and-captions` | Captions and other readable text |
-| `name-tags-and-stat-graphics` | Lower-third names and stat cards |
-| `transitions` | Hard cuts and short blends |
-| `music-sfx-and-ducking` | Music, sound effects, and keeping the voice clear |
-| `export-settings` | Final MP4 settings |
+1. Create a folder next to `tennis/`, for example `nfl/`, `wnba/`, or `f1/`.
+2. Add `STYLE.md`, `config.json`, and `RESOURCES.md` for that sport.
+3. Keep shared Commentary rules in `commentary-style/RULES.md`. Put only sport-specific formatting in the sport folder.
+4. Update `commentary-style/README.md` and this file.
 
-## Sample video
-
-`samples/commentary-30s/commentary-30s.mp4` is a short rendered example. It uses generated placeholder pictures and generated placeholder audio, so no outside or copyrighted media is required.
-
-To render it again, follow `renderer/README.md`.
-
-## How to add another style later
-
-1. Create a new folder under `styles/`, for example `styles/listicle/`.
-2. Add a readable `STYLE.md` and a machine-readable `config.json`.
-3. Reuse existing skills when they still fit. Add a new skill folder only when the technique is truly new.
-4. Add one short sample under `samples/` with a script, a timeline, an edit plan, and a small rendered video if possible.
-5. Update this README so the new style is listed in the folder layout and in the "how to use" steps.
-
-Keep new files inside `yt-automation/video-editing/`. Keep the writing plain and specific. Prefer exact numbers over vague advice.
+Keep new files inside `yt-automation/video-editing/`. Prefer exact numbers over vague advice.

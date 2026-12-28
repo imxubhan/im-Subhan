@@ -1,0 +1,215 @@
+{
+  "style": "commentary",
+  "purpose": "Machine-readable Google Drive manifest for shared Commentary reference samples.",
+  "creative_freedom": {
+    "samples_are_closed_template_list": false,
+    "samples_are_quality_benchmarks": true
+  },
+  "audio_override": {
+    "narration_only": true,
+    "background_music": false,
+    "stock_sfx": false,
+    "narration_captions": false
+  },
+  "folders": {
+    "yt_projects": {
+      "id": "1Fe1jyomSBiXBIqwOynl9Zt5pYEAlfy-l",
+      "name": "YT Projects"
+    },
+    "yt_automation": {
+      "id": "1EvMFKvjB9Ur4r8pCIhA39YYndEvJG-k_",
+      "name": "yt-automation",
+      "url": "https://drive.google.com/drive/folders/1EvMFKvjB9Ur4r8pCIhA39YYndEvJG-k_",
+      "parent_id": "1Fe1jyomSBiXBIqwOynl9Zt5pYEAlfy-l"
+    },
+    "video_editing": {
+      "id": "1Dk9os33mZkxdzLKlvl0hKFbdyxDqRicz",
+      "name": "video-editing",
+      "url": "https://drive.google.com/drive/folders/1Dk9os33mZkxdzLKlvl0hKFbdyxDqRicz",
+      "parent_id": "1EvMFKvjB9Ur4r8pCIhA39YYndEvJG-k_"
+    },
+    "styles": {
+      "id": "1M-4IroLETAcdAPsopjHgTsy1dPhAhpF5",
+      "name": "styles",
+      "url": "https://drive.google.com/drive/folders/1M-4IroLETAcdAPsopjHgTsy1dPhAhpF5",
+      "parent_id": "1Dk9os33mZkxdzLKlvl0hKFbdyxDqRicz"
+    },
+    "commentary": {
+      "id": "1eHxZ_MY9qZdLFJg_EuMTZncFLkaZPsdg",
+      "name": "commentary",
+      "url": "https://drive.google.com/drive/folders/1eHxZ_MY9qZdLFJg_EuMTZncFLkaZPsdg",
+      "parent_id": "1M-4IroLETAcdAPsopjHgTsy1dPhAhpF5"
+    },
+    "samples": {
+      "id": "1c8dgBECZ-9qtY8tPRFRlg4zW3hwL-mK8",
+      "name": "samples",
+      "url": "https://drive.google.com/drive/folders/1c8dgBECZ-9qtY8tPRFRlg4zW3hwL-mK8",
+      "parent_id": "1eHxZ_MY9qZdLFJg_EuMTZncFLkaZPsdg"
+    },
+    "explainer": {
+      "id": "1RHMe62Q_0VinW2AosOAF5hzHPw6mk2PZ",
+      "name": "explainer",
+      "url": "https://drive.google.com/drive/folders/1RHMe62Q_0VinW2AosOAF5hzHPw6mk2PZ",
+      "parent_id": "1c8dgBECZ-9qtY8tPRFRlg4zW3hwL-mK8"
+    },
+    "motion_graphics": {
+      "id": "1-XZzoAfgnImeIkBc8IUlzWtTU0N8eXqs",
+      "name": "motion-graphics",
+      "url": "https://drive.google.com/drive/folders/1-XZzoAfgnImeIkBc8IUlzWtTU0N8eXqs",
+      "parent_id": "1c8dgBECZ-9qtY8tPRFRlg4zW3hwL-mK8"
+    },
+    "framing_over_clips": {
+      "id": "1vrX2-VGEePSorwZPZE82pQ8h_dIuQOvj",
+      "name": "framing-over-clips",
+      "url": "https://drive.google.com/drive/folders/1vrX2-VGEePSorwZPZE82pQ8h_dIuQOvj",
+      "parent_id": "1c8dgBECZ-9qtY8tPRFRlg4zW3hwL-mK8"
+    }
+  },
+  "samples": [
+    {
+      "id": "explainer-sample-1",
+      "file_name": "explainer-sample-1.mp4",
+      "drive_id": "1enHLwRLxVfFWFbLXSw3ufQGPPfx69PpR",
+      "url": "https://drive.google.com/file/d/1enHLwRLxVfFWFbLXSw3ufQGPPfx69PpR/view",
+      "folder_id": "1RHMe62Q_0VinW2AosOAF5hzHPw6mk2PZ",
+      "category": "explainer",
+      "duration_sec": 8,
+      "summary": "Fast-paced sports explainer with condensed ALL-CAPS type, word-by-word pop-in, and alternating tennis footage plus dark-blue 3D X-ray graphics.",
+      "visual_specs": {
+        "fonts": ["Anton", "Impact"],
+        "type_case": "ALL-CAPS",
+        "text_colors": ["white", "red"],
+        "alignment": "left",
+        "motion": "word-by-word pop-in stacking vertically with oversized climax word",
+        "cuts": "1-2s full-bleed hard cuts",
+        "graphics": "dark-blue 3D X-ray anatomical graphics on a blue grid, red glow, metallic silver highlight"
+      },
+      "audio": "narration-only"
+    },
+    {
+      "id": "explainer-sample-2",
+      "file_name": "explainer-sample-2.mp4",
+      "drive_id": "1b43FXnEzCYPAKiyY039dOcdy4Z2DOGL4",
+      "url": "https://drive.google.com/file/d/1b43FXnEzCYPAKiyY039dOcdy4Z2DOGL4/view",
+      "folder_id": "1RHMe62Q_0VinW2AosOAF5hzHPw6mk2PZ",
+      "category": "explainer",
+      "duration_sec": 6,
+      "summary": "Technique spotlight: slow-mo clip, neon-yellow trace, then shrink into a 3x2 grid.",
+      "visual_specs": {
+        "opening": "full-screen 16:9 slow-mo clip",
+        "title": "bold condensed bottom-left, white plus #FFD700",
+        "trace": "animated glowing neon-yellow SVG trace along arm and racquet",
+        "grid": "3x2 rounded-corner 12px 16:9 grid on #111A13",
+        "target_slot": "slot 3, top-right",
+        "header": "6 KEY ELEMENTS",
+        "labels": "black 85% opacity pills, yellow circle number, white label"
+      },
+      "audio": "narration-only"
+    },
+    {
+      "id": "explainer-sample-3",
+      "file_name": "explainer-sample-3.mp4",
+      "drive_id": "1_-EKaf6acz8iTsKMktTG1hipkZdTWGx7",
+      "url": "https://drive.google.com/file/d/1_-EKaf6acz8iTsKMktTG1hipkZdTWGx7/view",
+      "folder_id": "1RHMe62Q_0VinW2AosOAF5hzHPw6mk2PZ",
+      "category": "explainer",
+      "duration_sec": 2,
+      "summary": "Hit-list / rivalry reveal with five B&W portraits and a red eye-censor wipe.",
+      "visual_specs": {
+        "layout": "5 equal vertical split-screen panels",
+        "portraits": "high-contrast B&W with heavy vignette and hard seams",
+        "censor": "distressed #FF0000 torn-paper/marker bar wiping left-to-right across eyes",
+        "eye_alignment": "one horizontal line",
+        "setup_text": "A LONG LINE OF",
+        "punchline": "VICTIMS",
+        "palette": "strict B&W plus #FF0000"
+      },
+      "audio": "narration-only"
+    },
+    {
+      "id": "motion-graphics-1",
+      "file_name": "motion-graphics-1.mp4",
+      "drive_id": "1544KqJKeJ4WmmmL1Af7DzZU3-Giih5Ek",
+      "url": "https://drive.google.com/file/d/1544KqJKeJ4WmmmL1Af7DzZU3-Giih5Ek/view",
+      "folder_id": "1-XZzoAfgnImeIkBc8IUlzWtTU0N8eXqs",
+      "category": "motion-graphics",
+      "duration_sec": 5,
+      "summary": "3-card milestone timeline with ghosting pre-reveal.",
+      "visual_specs": {
+        "header": "3 GRAND SLAM TITLES",
+        "background": "deep forest green, darker curved geometric shapes, vignette",
+        "cards": "3 portrait photo cards, thin pale gold #FFD700 borders",
+        "labels": "bold gold year, smaller white label",
+        "motion": "upcoming cards dimmed and desaturated, then hard-pop to full color one by one"
+      },
+      "audio": "narration-only"
+    },
+    {
+      "id": "motion-graphics-2",
+      "file_name": "motion-graphics-2.mp4",
+      "drive_id": "15mPJ50vB8v-PJwRcM56o2z0HofFw5Kvn",
+      "url": "https://drive.google.com/file/d/15mPJ50vB8v-PJwRcM56o2z0HofFw5Kvn/view",
+      "folder_id": "1-XZzoAfgnImeIkBc8IUlzWtTU0N8eXqs",
+      "category": "motion-graphics",
+      "duration_sec": 8,
+      "summary": "Single-stat hero bar that morphs into a comparative bar chart.",
+      "visual_specs": {
+        "background": "dark navy/black vignette, faint light-blue graph-paper grid, drifting fog",
+        "fonts": ["Montserrat ExtraBold", "Gotham Black"],
+        "scene_1": "header wipe left-to-right, vibrant-red hero bar ease-out, rolling counter, faded subtext",
+        "morph": "snappy ease-in-out shrink of hero bar into row 1",
+        "scene_2": "7 desaturated steel-blue comparison bars from a shared baseline, tip numbers, centered source footer"
+      },
+      "audio": "narration-only"
+    },
+    {
+      "id": "framing-over-clips-1",
+      "file_name": "framing-over-clips-1.mp4",
+      "drive_id": "1ia7z5ZOTWxgWiuWH3upl314wBvYcNxS5",
+      "url": "https://drive.google.com/file/d/1ia7z5ZOTWxgWiuWH3upl314wBvYcNxS5/view",
+      "folder_id": "1vrX2-VGEePSorwZPZE82pQ8h_dIuQOvj",
+      "category": "framing-over-clips",
+      "summary": "Polaroid / photo-frame treatment with punchline text above the frame.",
+      "visual_specs": {
+        "canvas": "static deep navy/charcoal",
+        "frame": "thick solid white 90-degree border, drop shadow, slight off-axis tilt",
+        "inner_motion": "rapid montage cuts, white camera-shutter flash, slight tilt jitter",
+        "transitions": "slide-out top-left, slide-in bottom-right, subtle settle",
+        "text": "bold ALL-CAPS white/orange-red punchline above the frame, overlapping the border"
+      }
+    },
+    {
+      "id": "framing-over-clips-2",
+      "file_name": "framing-over-clips-2.mp4",
+      "drive_id": "1rZOhA8TE5CVt2UlUVYuv5ry0OA58dmDz",
+      "url": "https://drive.google.com/file/d/1rZOhA8TE5CVt2UlUVYuv5ry0OA58dmDz/view",
+      "folder_id": "1vrX2-VGEePSorwZPZE82pQ8h_dIuQOvj",
+      "category": "framing-over-clips",
+      "summary": "Real speaking / podcast clip treatment with logo-corner blur.",
+      "visual_specs": {
+        "background": "dark grey/black with diagonal glowing white/light-grey speed streaks",
+        "scale": "70-80%",
+        "frame": "thick solid white sharp-cornered border, soft black floating drop shadow",
+        "logo_blur": "clean rectangular top-left corner blur"
+      },
+      "captions": "skip running captions; Commentary uses no narration captions"
+    },
+    {
+      "id": "framing-over-clips-3",
+      "file_name": "framing-over-clips-3.mp4",
+      "drive_id": "1yGRcHxujcdX2eoPyRYzrWGTsNzuDbgWe",
+      "url": "https://drive.google.com/file/d/1yGRcHxujcdX2eoPyRYzrWGTsNzuDbgWe/view",
+      "folder_id": "1vrX2-VGEePSorwZPZE82pQ8h_dIuQOvj",
+      "category": "framing-over-clips",
+      "summary": "Blurred-mirror vertical portrait framing for social and fan clips.",
+      "visual_specs": {
+        "background": "heavily Gaussian-blurred scaled-up live duplicate filling 16:9",
+        "foreground": "vertical portrait crop, about 4:5 or 9:16, centered",
+        "frame": "thick solid white sharp-cornered border, soft dark drop shadow",
+        "text": "none",
+        "hud": "none",
+        "music": "none"
+      }
+    }
+  ]
+}

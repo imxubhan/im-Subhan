@@ -1,0 +1,116 @@
+{
+  "sport": "tennis",
+  "niche": "wta-tennis",
+  "parent_style": "commentary",
+  "shared_rules": "../RULES.md",
+  "shared_config": "../config.json",
+  "style_file": "STYLE.md",
+  "resources_file": "RESOURCES.md",
+  "drive": {
+    "wta_tennis": {
+      "id": "1j-5d0HoTJgRCzLNSUXP7lQhSx0K2wa89",
+      "url": "https://drive.google.com/drive/folders/1j-5d0HoTJgRCzLNSUXP7lQhSx0K2wa89"
+    },
+    "recreations": {
+      "id": "1KQmcfxTy3m2vLg4Wie4iP099w9DiVuWa",
+      "url": "https://drive.google.com/drive/folders/1KQmcfxTy3m2vLg4Wie4iP099w9DiVuWa"
+    },
+    "style_boards": {
+      "id": "1MuO9PmFbcTh_RkAigXl-c86NtZkQHzCz",
+      "url": "https://drive.google.com/drive/folders/1MuO9PmFbcTh_RkAigXl-c86NtZkQHzCz"
+    }
+  },
+  "style_boards": [
+    {
+      "id": "style1-hardcourt-broadcast",
+      "name": "Hard-Court Broadcast",
+      "file_name": "style1-hardcourt-broadcast.png",
+      "drive_id": "11sQ8fJ3keCvGglqLGqoqPzE96lhORgsb",
+      "url": "https://drive.google.com/file/d/11sQ8fJ3keCvGglqLGqoqPzE96lhORgsb/view",
+      "fonts": {
+        "headline": "Barlow Condensed ExtraBold",
+        "support": "Inter"
+      },
+      "colors": {
+        "navy": "#0A1628",
+        "court_blue": "#1B4D89",
+        "volt": "#D4FF00"
+      }
+    },
+    {
+      "id": "style2-wta-dark-volt",
+      "name": "Modern WTA Dark and Volt",
+      "file_name": "style2-wta-dark-volt.png",
+      "drive_id": "11KItrRul9-71GKe8ECnhocsnWifLg9-7",
+      "url": "https://drive.google.com/file/d/11KItrRul9-71GKe8ECnhocsnWifLg9-7/view",
+      "fonts": {
+        "headline": "Montserrat ExtraBold",
+        "support": "DM Sans"
+      },
+      "colors": {
+        "plum": "#0F0B1A",
+        "deep_plum": "#1E1136",
+        "violet": "#7C3AED",
+        "volt": "#C8FF00"
+      }
+    },
+    {
+      "id": "style3-editorial-clay",
+      "name": "Editorial Clay and Slate",
+      "file_name": "style3-editorial-clay.png",
+      "drive_id": "1cYOmvCW4MDJjFkGN83q7Z6Z6V3_-zq7b",
+      "url": "https://drive.google.com/file/d/1cYOmvCW4MDJjFkGN83q7Z6Z6V3_-zq7b/view",
+      "fonts": {
+        "headline": "Oswald Bold",
+        "support": "Plus Jakarta Sans"
+      },
+      "colors": {
+        "slate": "#141210",
+        "clay": "#C85A32",
+        "off_white": "#F5F0E8"
+      },
+      "extras": ["paper_article_callout_card"]
+    }
+  ],
+  "recreations": [
+    {
+      "id": "eala-explainer-sample-2-10s",
+      "file_name": "eala-explainer-sample-2-10s.mp4",
+      "drive_id": "19sQkqnBi0UmEqKthZO9iaIJbWne8S14H",
+      "url": "https://drive.google.com/file/d/19sQkqnBi0UmEqKthZO9iaIJbWne8S14H/view",
+      "duration_sec": 10,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "based_on": "explainer-sample-2",
+      "summary": "Alex Eala custom recreation: court-level slow-mo forehand, neon yellow trace, 3x2 dark forest green grid."
+    },
+    {
+      "id": "eala-hitlist-sample-3",
+      "file_name": "eala-hitlist-sample-3.mp4",
+      "drive_id": "1WXwCe1xSx-T06SSTj4pRjS10PBlN8DN0",
+      "url": "https://drive.google.com/file/d/1WXwCe1xSx-T06SSTj4pRjS10PBlN8DN0/view",
+      "duration_sec": 3.2,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "based_on": "explainer-sample-3",
+      "players": [
+        "Iga Swiatek",
+        "Madison Keys",
+        "Naomi Osaka",
+        "Elina Svitolina",
+        "Clara Tauson"
+      ],
+      "summary": "Alex Eala custom hit-list recreation with aligned eyes, distressed red eye-censor wipe, A LONG LINE OF / VICTIMS."
+    }
+  ],
+  "main_star_example": "Alex Eala",
+  "choose_one_style_board_per_video": true,
+  "text": {
+    "narration_captions": false,
+    "speaker_name_tags": false,
+    "punchline_emphasis": true,
+    "lower_third_facts": true
+  }
+}
