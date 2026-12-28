@@ -1,0 +1,144 @@
+{
+  "title": "Four swings in one night",
+  "style": "commentary",
+  "style_config": "../../styles/commentary/config.json",
+  "duration_sec": 30.04,
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "script_file": "script.md",
+  "voiceover": {
+    "engine": "espeak-ng",
+    "voice": "en-us",
+    "speed_wpm": 158,
+    "lead_in_sec": 0.3,
+    "lines": [
+      {"id": "l1", "start": 0.3, "end": 2.81, "text": "Four games. Four swings."},
+      {"id": "l2", "start": 2.97, "end": 6.59, "text": "Tennis first. Rivera saved two match points."},
+      {"id": "l3", "start": 6.75, "end": 9.63, "text": "One return game, and the set flipped."},
+      {"id": "l4", "start": 9.79, "end": 13.42, "text": "Basketball. Down fourteen with six minutes left."},
+      {"id": "l5", "start": 13.58, "end": 16.97, "text": "Then a sixteen to two run. The lead was gone."},
+      {"id": "l6", "start": 17.13, "end": 20.94, "text": "Football. One interception flipped the fourth quarter."},
+      {"id": "l7", "start": 21.1, "end": 24.94, "text": "Racing. Last lap. The leader dropped to third."},
+      {"id": "l8", "start": 25.1, "end": 28.84, "text": "Four swings. One night. That is the recap."}
+    ]
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 2.9,
+      "scene": "hook-board",
+      "motion": {"zoom_start": 1.0, "zoom_end": 1.06, "pan": "center"},
+      "transition_in": {"type": "cut"}
+    },
+    {
+      "id": "tennis-wide",
+      "start": 2.9,
+      "end": 6.7,
+      "scene": "tennis-court",
+      "motion": {"zoom_start": 1.02, "zoom_end": 1.12, "pan": "left-to-right"},
+      "transition_in": {"type": "crossfade", "frames": 6}
+    },
+    {
+      "id": "tennis-turn",
+      "start": 6.7,
+      "end": 9.7,
+      "scene": "tennis-card",
+      "motion": {"zoom_start": 1.04, "zoom_end": 1.12, "pan": "center"},
+      "transition_in": {"type": "cut"}
+    },
+    {
+      "id": "basketball-wide",
+      "start": 9.7,
+      "end": 13.5,
+      "scene": "basketball-court",
+      "motion": {"zoom_start": 1.0, "zoom_end": 1.1, "pan": "up"},
+      "transition_in": {"type": "cut"}
+    },
+    {
+      "id": "basketball-run",
+      "start": 13.5,
+      "end": 17.05,
+      "scene": "basketball-score",
+      "motion": {"zoom_start": 1.04, "zoom_end": 1.12, "pan": "center"},
+      "transition_in": {"type": "cut"}
+    },
+    {
+      "id": "football",
+      "start": 17.05,
+      "end": 21.0,
+      "scene": "football-field",
+      "motion": {"zoom_start": 1.0, "zoom_end": 1.1, "pan": "left-to-right"},
+      "transition_in": {"type": "cut"}
+    },
+    {
+      "id": "racing",
+      "start": 21.0,
+      "end": 25.1,
+      "scene": "racing-track",
+      "motion": {"zoom_start": 1.0, "zoom_end": 1.14, "pan": "right-to-left"},
+      "transition_in": {"type": "cut"}
+    },
+    {
+      "id": "recap",
+      "start": 25.1,
+      "end": 30.04,
+      "scene": "recap-board",
+      "motion": {"zoom_start": 1.0, "zoom_end": 1.05, "pan": "center"},
+      "transition_in": {"type": "crossfade", "frames": 6}
+    }
+  ],
+  "overlays": [
+    {"type": "hook_title", "start": 0.25, "end": 2.85, "text": "FOUR SWINGS. ONE NIGHT."},
+    {"type": "caption", "start": 0.3, "end": 2.81, "text": "Four games. Four swings."},
+    {"type": "sport_label", "start": 2.97, "end": 6.4, "text": "TENNIS", "sport": "tennis"},
+    {"type": "name_tag", "start": 3.2, "end": 6.5, "name": "ALEX RIVERA", "role": "TENNIS", "sport": "tennis"},
+    {"type": "caption", "start": 2.97, "end": 6.59, "text": "Tennis first. Rivera saved two match points."},
+    {"type": "stat", "start": 4.4, "end": 6.55, "value": "2", "label": "MATCH POINTS SAVED", "sport": "tennis"},
+    {"type": "caption", "start": 6.75, "end": 9.63, "text": "One return game, and the set flipped."},
+    {"type": "sport_label", "start": 9.79, "end": 13.2, "text": "BASKETBALL", "sport": "basketball"},
+    {"type": "name_tag", "start": 9.9, "end": 13.3, "name": "HOME SIDE", "role": "BASKETBALL", "sport": "basketball"},
+    {"type": "caption", "start": 9.79, "end": 13.42, "text": "Basketball. Down fourteen with six minutes left."},
+    {"type": "stat", "start": 10.6, "end": 13.2, "value": "14", "label": "POINT DEFICIT", "sport": "basketball"},
+    {"type": "caption", "start": 13.58, "end": 16.97, "text": "Then a sixteen to two run. The lead was gone."},
+    {"type": "stat", "start": 14.2, "end": 16.9, "value": "16-2", "label": "SCORING RUN", "sport": "basketball"},
+    {"type": "sport_label", "start": 17.13, "end": 20.5, "text": "FOOTBALL", "sport": "football"},
+    {"type": "name_tag", "start": 17.2, "end": 20.7, "name": "ROAD DEFENSE", "role": "FOOTBALL", "sport": "football"},
+    {"type": "caption", "start": 17.13, "end": 20.94, "text": "Football. One interception flipped the fourth quarter."},
+    {"type": "stat", "start": 18.3, "end": 20.8, "value": "INT", "label": "FOURTH QUARTER", "sport": "football"},
+    {"type": "sport_label", "start": 21.1, "end": 24.5, "text": "RACING", "sport": "racing"},
+    {"type": "name_tag", "start": 21.2, "end": 24.7, "name": "POLE SITTER", "role": "RACING", "sport": "racing"},
+    {"type": "caption", "start": 21.1, "end": 24.94, "text": "Racing. Last lap. The leader dropped to third."},
+    {"type": "stat", "start": 22.4, "end": 24.8, "value": "P3", "label": "LAST LAP", "sport": "racing"},
+    {"type": "caption", "start": 25.1, "end": 28.84, "text": "Four swings. One night. That is the recap."}
+  ],
+  "audio": {
+    "music": {
+      "style": "low-pulse",
+      "pause_db": -22,
+      "under_voice_db": -26,
+      "duck_db": 9,
+      "attack_ms": 80,
+      "release_ms": 250,
+      "fade_in_sec": 0.2,
+      "fade_out_sec": 0.8
+    },
+    "sfx": [
+      {"type": "sting", "at": 0.3, "level_db": -14},
+      {"type": "whoosh", "at": 2.9, "level_db": -16},
+      {"type": "hit", "at": 4.4, "level_db": -16},
+      {"type": "whoosh", "at": 9.7, "level_db": -16},
+      {"type": "hit", "at": 14.2, "level_db": -16},
+      {"type": "whoosh", "at": 17.05, "level_db": -16},
+      {"type": "whoosh", "at": 21.0, "level_db": -16},
+      {"type": "sting", "at": 25.1, "level_db": -15}
+    ]
+  },
+  "export": {
+    "output": "commentary-30s.mp4",
+    "crf": 28,
+    "audio_bitrate": "96k",
+    "max_file_size_mb": 5
+  }
+}
