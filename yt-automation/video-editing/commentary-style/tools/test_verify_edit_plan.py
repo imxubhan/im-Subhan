@@ -183,6 +183,61 @@ class VerifyEditPlanTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("Ken Burns", result.stdout)
 
+    def test_missing_creative_outline_fails(self) -> None:
+        plan = copy.deepcopy(self.plan)
+        plan["workflow"]["creative_editing_outline_drafted"] = False
+        result = run_plan(plan)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Creative Editing Outline", result.stdout)
+
+    def test_missing_backup_alternative_fails(self) -> None:
+        plan = copy.deepcopy(self.plan)
+        plan["creative_outline"]["beats"][0]["backup"] = ""
+        result = run_plan(plan)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("backup alternative", result.stdout)
+
+    def test_vague_backup_fails(self) -> None:
+        plan = copy.deepcopy(self.plan)
+        plan["creative_outline"]["beats"][1]["backup"] = "TBD"
+        result = run_plan(plan)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("backup alternative", result.stdout)
+
+    def test_assemble_before_outline_approval_fails(self) -> None:
+        plan = copy.deepcopy(self.plan)
+        plan["workflow"]["user_approved_outline"] = False
+        plan["workflow"]["assembled_or_rendered_before_outline_approval"] = True
+        result = run_plan(plan)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("approval", result.stdout)
+
+    def test_explicit_skip_outline_review_passes(self) -> None:
+        plan = copy.deepcopy(self.plan)
+        plan["workflow"]["outline_presented_for_user_review"] = False
+        plan["workflow"]["user_approved_outline"] = False
+        plan["workflow"]["user_explicitly_skipped_outline_review"] = True
+        plan["workflow"]["assembled_or_rendered_before_outline_approval"] = True
+        result = run_plan(plan)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("Edit plan passed", result.stdout)
+
+    def test_outline_missing_first_30s_detail_fails(self) -> None:
+        plan = copy.deepcopy(self.plan)
+        plan["creative_outline"]["detail_first_30s"] = "section_blocks"
+        result = run_plan(plan)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("first 30 seconds", result.stdout)
+
+    def test_clip_missing_from_outline_fails(self) -> None:
+        plan = copy.deepcopy(self.plan)
+        plan["creative_outline"]["beats"] = [
+            beat for beat in plan["creative_outline"]["beats"] if beat["id"] != "star-still-1"
+        ]
+        result = run_plan(plan)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("missing from the Creative Editing Outline", result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

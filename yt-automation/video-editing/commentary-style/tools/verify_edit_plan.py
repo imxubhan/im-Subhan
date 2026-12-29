@@ -21,6 +21,24 @@ STRETCHED_LAYOUTS = {"stretched_blur", "stretched", "distort"}
 FIRST_30S = 30.0
 TWO_MINUTES = 120.0
 REST_GRAPHIC_GAP_SEC = 60.0
+OUTLINE_DETAIL_FIRST_30S = "beat_by_beat"
+OUTLINE_DETAIL_MID = "key_beats"
+OUTLINE_DETAIL_REST = "section_blocks"
+VAGUE_TARGET_MARKERS = {
+    "",
+    "tbd",
+    "todo",
+    "n/a",
+    "na",
+    "none",
+    "unknown",
+    "unavailable",
+    "fallback",
+    "placeholder",
+    "whatever",
+    "any clip",
+    "any footage",
+}
 
 
 def fail(errors: list[str]) -> None:
@@ -73,6 +91,21 @@ def plan_duration(plan: dict, clips: list[dict]) -> float:
     return max(ends) if ends else 0.0
 
 
+def concrete_target(value: object) -> bool:
+    text = str(value or "").strip()
+    if not text:
+        return False
+    return text.lower() not in VAGUE_TARGET_MARKERS
+
+
+def outline_window(start: float) -> str:
+    if start < FIRST_30S:
+        return "first_30s"
+    if start < TWO_MINUTES:
+        return "mid"
+    return "rest"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Verify a Commentary edit plan.")
     parser.add_argument("edit_plan")
@@ -90,8 +123,35 @@ def main() -> None:
     workflow = plan.get("workflow", {})
     if workflow.get("fact_locked_beat_sheet") is not True:
         errors.append("Lock a fact-locked beat sheet before sourcing or cutting.")
+    if workflow.get("creative_editing_outline_drafted") is not True:
+        errors.append("Draft a Creative Editing Outline before downloading heavy assets, editing, or rendering.")
+    if workflow.get("outline_before_heavy_downloads") is not True:
+        errors.append("Draft the Creative Editing Outline before downloading heavy assets.")
+    if workflow.get("outline_primary_and_backup_for_every_visual") is not True:
+        errors.append("Every planned real clip or specific visual needs a primary target and a backup alternative.")
+    skipped_outline = workflow.get("user_explicitly_skipped_outline_review") is True
+    approved_outline = workflow.get("user_approved_outline") is True
+    if not skipped_outline and workflow.get("outline_presented_for_user_review") is not True:
+        errors.append("Present the Creative Editing Outline to the user for review.")
+    if not skipped_outline and not approved_outline:
+        errors.append("Wait for outline review, feedback, or approval before assembling and rendering.")
+    if workflow.get("assembled_or_rendered_before_outline_approval") is not False and not skipped_outline:
+        errors.append("Do not assemble or render before the Creative Editing Outline is approved.")
     if workflow.get("source_frame_audit") is not True:
         errors.append("Audit sourced frames before editing.")
+
+    outline = plan.get("creative_outline", {})
+    if outline.get("detail_first_30s") != OUTLINE_DETAIL_FIRST_30S:
+        errors.append("Creative Editing Outline must plan the first 30 seconds beat by beat.")
+    if outline.get("detail_30s_to_2min") != OUTLINE_DETAIL_MID:
+        errors.append("Creative Editing Outline must plan 0:30 to 2:00 as concise key beats.")
+    if outline.get("detail_rest") != OUTLINE_DETAIL_REST:
+        errors.append("Creative Editing Outline must plan 2:00 to the end as high-level section blocks.")
+    if outline.get("prefer_small_account_unseen_primary") is not True:
+        errors.append("Primary outline targets must prefer new, hidden, unseen clips from small accounts.")
+    beats = outline.get("beats", [])
+    if not beats:
+        errors.append("Creative Editing Outline needs mapped beats.")
 
     retention = plan.get("retention", {})
     if retention.get("effort_first_30s_percent") != 70:
@@ -289,6 +349,45 @@ def main() -> None:
         errors.append("Most 16:9 clips and still images must be clean full-screen.")
 
     duration_sec = plan_duration(plan, clips)
+    outline_ids = set()
+    first_beats = 0
+    mid_beats = 0
+    rest_beats = 0
+    added_value_count = 0
+    for beat in beats:
+        beat_id = str(beat.get("id", "unknown"))
+        start = float(beat.get("start", 0))
+        primary = beat.get("primary", "")
+        backup = beat.get("backup", "")
+        outline_ids.add(beat_id)
+        window = outline_window(start)
+        if window == "first_30s":
+            first_beats += 1
+        elif window == "mid":
+            mid_beats += 1
+        else:
+            rest_beats += 1
+        if not concrete_target(primary):
+            errors.append(f"{beat_id}: outline beat needs a concrete primary target.")
+        if not concrete_target(backup):
+            errors.append(f"{beat_id}: outline beat needs a concrete backup alternative.")
+        if concrete_target(primary) and concrete_target(backup) and str(primary).strip().lower() == str(backup).strip().lower():
+            errors.append(f"{beat_id}: backup alternative must differ from the primary target.")
+        if str(beat.get("added_value", "")).strip():
+            added_value_count += 1
+    if beats and first_beats == 0:
+        errors.append("Creative Editing Outline needs a detailed beat-by-beat plan for the first 30 seconds.")
+    if duration_sec > FIRST_30S and mid_beats == 0:
+        errors.append("Creative Editing Outline needs concise key beats from 0:30 to 2:00.")
+    if duration_sec > TWO_MINUTES and rest_beats == 0:
+        errors.append("Creative Editing Outline needs high-level section blocks from 2:00 to the end.")
+    if audio.get("ambient_bursts") and added_value_count == 0:
+        errors.append("Creative Editing Outline must mark where the editor adds value over clips, including real ambient bursts.")
+    for clip in clips:
+        clip_id = str(clip.get("id", "unknown"))
+        if clip_id not in outline_ids:
+            errors.append(f"{clip_id}: planned clip is missing from the Creative Editing Outline.")
+
     first_graphics = [start for start in graphic_starts if start < FIRST_30S]
     mid_graphics = [start for start in graphic_starts if FIRST_30S <= start < TWO_MINUTES]
     rest_graphics = sorted(start for start in graphic_starts if start >= TWO_MINUTES)

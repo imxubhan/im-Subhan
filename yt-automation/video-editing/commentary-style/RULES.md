@@ -159,8 +159,33 @@ The full playbook is in `SKILL.md`. These operating rules are mandatory:
 
 - Study the reference samples before editing. Learn why they work. Do not slap a template on every shot.
 - Read the full script first. Run word-level timestamp alignment on the voiceover. Lock every literal visual cue and every exact number, date, ranking, or quote into a fact-locked beat sheet before downloading or cutting.
+- After the beat sheet, draft a Creative Editing Outline and wait for user approval before downloading heavy assets, assembling, or rendering. See section 17.
 - Hunt deeply across X, TikTok, Instagram, and Facebook before falling back to YouTube. Do not pad with unrelated match B-roll.
-- Work in this order: beat sheet and fact lock, source frame audit, clean-first assembly, then mandatory self-QA.
+- Work in this order: beat sheet and fact lock, Creative Editing Outline and approval, source frame audit, clean-first assembly, then mandatory self-QA.
 - Default to clean full-screen 16:9 visuals. Give still images a smooth Ken Burns zoom. Fill non-16:9 assets with a clean blurred copy of the same clip or image. Add motion graphics or designed framing only when the beat earns it, and follow the 70/20/10 graphic-frequency split.
 - Do not take the common AI shortcuts listed in `SKILL.md`: overlay loops, stretched or distorted subjects, crude flat-box frames, a repeating yellow-bordered card plus text-box template, cartoon stand-ins for real footage, generic venue padding, blind auto-crop, leftover broadcast UI, mismatched B-roll, rounded stats, background music, whoosh or pop SFX, muted real-clip audio, or shipping the first unchecked render.
 - Before delivery, extract frames or a contact sheet from every cut of the rendered video. Inspect every cut for intact faces, zero broadcast UI, zero caption-like box spam, verbatim script numbers, literal phrase-to-visual match, mirrored reuses, real star footage instead of generic venue padding, full-screen 16:9 defaults, Ken Burns motion on stills, clean blurred-side fill on non-16:9 assets, 70/20/10 graphic frequency, and clean audio with unmuted real-clip ambience and zero synthetic SFX. Fix every failure before delivering.
+
+## 17. Creative Editing Outline and approval gate
+
+Draft a Creative Editing Outline after studying the samples, reading the full script, aligning voiceover timestamps, and locking the fact-locked beat sheet. Draft it **before** downloading heavy assets, editing, or rendering.
+
+The outline must be clear and scannable. Map:
+
+- where every **real clip** goes
+- where **matching B-roll** and **still images** go, with a smooth center zoom-in or zoom-out on stills
+- where **motion graphics, emphasis text, and explainer graphics** go, following the 70/20/10 graphic-frequency split in section 1
+- where the editor will **add value over clips**: intentional framing, 2 to 3 second real ambient crowd bursts, visual contrast beats, and pacing shifts
+
+Scale outline detail to the 70/20/10 effort split:
+
+- **First 30 seconds (70%):** detailed beat-by-beat plan
+- **0:30 to 2:00 (20%):** concise key beats
+- **2:00 to the end (10%):** high-level section blocks
+
+For every planned real clip or specific visual, specify **both**:
+
+- **Primary target:** prioritize new, hidden, unseen clips from small accounts across X, TikTok, Instagram, and Facebook. Prefer raw fan reactions, court-side or behind-the-scenes clips, and smaller creators over recycled mainstream YouTube highlights.
+- **Backup alternative:** a concrete fallback if the primary is genuinely unavailable after a thorough search. Use an alternate real clip angle, a verified social photo with a smooth zoom, or clean matching B-roll. Never stall, invent a clip, or drop in unrelated match footage.
+
+Present the Creative Editing Outline to the user. Wait for review, feedback, or approval before assembling and rendering, unless the user explicitly says to skip outline review and render directly.

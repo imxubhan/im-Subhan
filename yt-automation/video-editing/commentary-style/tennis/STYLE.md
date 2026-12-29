@@ -1,6 +1,6 @@
 # Tennis Commentary style
 
-This folder holds Tennis-only formatting. Shared Commentary rules still come from `../RULES.md` and `../config.json`. If a Tennis note conflicts with those files, follow the shared rules. Follow the study, work, and self-QA playbook in `../SKILL.md` before cutting Tennis footage.
+This folder holds Tennis-only formatting. Shared Commentary rules still come from `../RULES.md` and `../config.json`. If a Tennis note conflicts with those files, follow the shared rules. Follow the study, work, and self-QA playbook in `../SKILL.md` before cutting Tennis footage. Draft the Tennis Creative Editing Outline and wait for approval before downloading heavy Tennis assets, assembling, or rendering.
 
 ## What this niche covers
 
@@ -99,7 +99,18 @@ Recreations folder: [recreations](https://drive.google.com/drive/folders/1KQmcfx
 
 The shared explainer samples may run shorter than these recreations. Follow the shared 6-second clip rule for sourced footage. A designed graphic sequence may run as long as the narration beat needs, as long as any real clip inside it still obeys Content ID safety.
 
+## Tennis Creative Editing Outline
+
+Follow the shared outline and approval gate in `../SKILL.md` and `../RULES.md`. For Tennis, the outline must still be scannable at the 70/20/10 detail split, and every planned Tennis clip or specific visual needs a primary target and a backup.
+
+- **Primary:** new, hidden, unseen Tennis clips from small accounts on X, TikTok, Instagram, and Facebook. Prefer raw fan reactions, courtside or practice clips, tunnel walks, and smaller Tennis creators over recycled mainstream YouTube highlights.
+- **Backup:** an alternate Tennis angle of the same player or moment, a verified social photo of that player with a smooth Ken Burns zoom, or clean matching Tennis B-roll of the same star. Do not stall, invent a clip, or drop in unrelated match footage.
+
+Present the Tennis outline to the user. Wait for review, feedback, or approval before assembling and rendering, unless the user explicitly says to skip outline review and render directly.
+
 ## Tennis real-clip sourcing playbook
+
+Download heavy Tennis assets only after the outline is approved, unless the user explicitly skipped outline review.
 
 1. Read the title and decide whether a big name in the title is clickbait or real to the angle.
 2. Match tone: positive rise, or negative / questioning collapse, rivalry, or doubt.

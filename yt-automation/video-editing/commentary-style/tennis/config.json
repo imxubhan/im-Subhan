@@ -107,6 +107,13 @@
   ],
   "main_star_example": "Alex Eala",
   "choose_one_style_board_per_video": true,
+  "workflow": {
+    "creative_editing_outline_before_heavy_downloads": true,
+    "outline_requires_primary_and_backup_for_every_visual": true,
+    "wait_for_outline_approval_before_assemble_and_render": true,
+    "skip_outline_review_only_if_user_explicitly_says_so": true,
+    "primary_prefer_small_account_unseen_tennis_social": true
+  },
   "text": {
     "narration_captions": false,
     "speaker_name_tags": false,

@@ -23,9 +23,10 @@ Tennis is the first sport. The shared rules in this folder apply to every Commen
 3. If the video is Tennis, also read `tennis/STYLE.md`, `tennis/config.json`, and `tennis/RESOURCES.md`.
 4. Study the 8 reference videos in `resources/samples.json`. Treat them as quality benchmarks, not a closed template list.
 5. Read the full script, then transcribe the voiceover with word-level timing from `faster-whisper`. Lock literal visual cues and exact numbers into a beat sheet.
-6. Plan real clips first. Real clips are the number-one engagement driver. Audit sourced frames before editing.
-7. Assemble clean-first. Run `tools/verify_edit_plan.py` before export.
-8. Extract frames from every cut, inspect the render, fix failures, then finish with the QA checklist in `SKILL.md`.
+6. Draft a Creative Editing Outline with a primary target and backup for every planned real clip or specific visual. Present it and wait for approval before downloading heavy assets, assembling, or rendering, unless the user explicitly skips outline review.
+7. Plan real clips first. Real clips are the number-one engagement driver. Audit sourced frames before editing.
+8. Assemble clean-first. Run `tools/verify_edit_plan.py` before export.
+9. Extract frames from every cut, inspect the render, fix failures, then finish with the QA checklist in `SKILL.md`.
 
 ## Quick start for a person
 
@@ -59,7 +60,7 @@ Full sample links are in `resources/DRIVE_SAMPLES.md`. Tennis links are in `tenn
 
 - 70% of editing effort goes to the first 30 seconds, 20% to the first 2 minutes, and 10% to the rest. Motion graphics, emphasis text, and explainer graphics follow the same 70/20/10 frequency split.
 - Real clips are the number-one driver.
-- Study the samples, lock a fact-locked beat sheet, and inspect sourced frames before cutting.
+- Study the samples, lock a fact-locked beat sheet, draft a Creative Editing Outline with primary and backup targets, wait for approval, then inspect sourced frames before cutting.
 - No background music. No stock or synthetic sound effects. Keep real clip ambient audio. No narration captions. No speaker name tags. No text-box spam.
 - Motion graphics are only for stats, rankings, timelines, comparisons, and tactical explainers. Do not replace real footage with cartoon icons, generic venue padding, or crude flat-box frames.
 - Most clips and stills are clean full-screen 16:9. Still images use a smooth Ken Burns zoom. Non-16:9 assets use clean blurred-side fill with a sharp unstretched center.
