@@ -1,6 +1,6 @@
 {
   "style": "commentary",
-  "version": 3,
+  "version": 4,
   "description": "Shared Commentary editing parameters and guardrails for faceless YouTube commentary videos.",
   "sport_folders": ["tennis"],
   "future_sport_folders": ["nfl", "wnba", "f1"],
@@ -47,6 +47,22 @@
     "effort_first_2min_percent": 20,
     "effort_rest_percent": 10,
     "save_strong_clip_for_end": false
+  },
+  "graphics_frequency": {
+    "effort_first_30s_percent": 70,
+    "effort_30s_to_2min_percent": 20,
+    "effort_rest_percent": 10,
+    "first_30s_high_impact_moments_min": 1,
+    "first_30s_high_impact_moments_max": 2,
+    "forbid_text_box_on_every_cut": true,
+    "mid_window_start_sec": 30,
+    "mid_window_end_sec": 120,
+    "mid_window_purposeful_graphics_min": 0,
+    "mid_window_purposeful_graphics_max": 2,
+    "mid_window_only_when_stat_ranking_timeline_or_comparison_earns_it": true,
+    "rest_max_one_graphic_every_sec_min": 60,
+    "rest_max_one_graphic_every_sec_max": 90,
+    "rest_or_only_for_major_turning_point": true
   },
   "real_clips": {
     "priority": 1,
@@ -148,6 +164,7 @@
     "textbox_badge_spam": false,
     "most_shots_clean_visuals": true,
     "on_screen_text_only_for_selective_moments": true,
+    "follow_70_20_10_graphic_frequency": true,
     "on_screen_stats_must_be_verbatim": true,
     "forbid_invented_rounded_or_inflated_stats": true,
     "motion_graphics_only_for": [
@@ -170,10 +187,15 @@
     "reference_samples_are_quality_benchmarks": true,
     "create_original_explainers_motion_and_framing": true,
     "robotic_alternating_template": false,
-    "default_stretched_blur_padding_on_every_non_16x9": false,
     "crude_flat_box_framing": false,
-    "default_to_clean_full_frame_or_broadcast_grade_framing": true,
-    "vary_full_frame_framing_and_motion_graphics": true
+    "stretch_or_distort_subject": false,
+    "repeating_yellow_bordered_card_and_text_box_template": false,
+    "default_most_clips_and_stills_to_full_screen_16x9": true,
+    "still_images_require_smooth_ken_burns_zoom": true,
+    "still_image_ken_burns_keep_heads_and_faces_in_frame": true,
+    "non_16x9_clean_blurred_side_fill": true,
+    "non_16x9_center_sharp_and_unstretched": true,
+    "vary_full_screen_blurred_side_fill_framing_and_motion_graphics": true
   },
   "deprioritized": {
     "transitions": true,

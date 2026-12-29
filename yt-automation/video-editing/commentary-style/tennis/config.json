@@ -137,7 +137,11 @@
   },
   "layout": {
     "robotic_alternating_template": false,
-    "default_stretched_blur_padding_on_every_non_16x9": false,
-    "crude_flat_box_framing": false
+    "crude_flat_box_framing": false,
+    "stretch_or_distort_subject": false,
+    "default_most_clips_and_stills_to_full_screen_16x9": true,
+    "still_images_require_smooth_ken_burns_zoom": true,
+    "non_16x9_clean_blurred_side_fill": true,
+    "non_16x9_center_sharp_and_unstretched": true
   }
 }

@@ -12,6 +12,15 @@ from pathlib import Path
 NUMBER_RE = re.compile(r"\d[\d,]*(?:\.\d+)?(?:[kKmMbB]\+?)?")
 BAD_AMBIENT_MARKERS = ("stock", "sfx", "synthetic", "whoosh", "pop", "riser", "fake")
 MAX_OVERLAY_SHARE = 0.4
+FULL_SCREEN_LAYOUTS = {"full_frame", "full_screen"}
+BLURRED_SIDE_LAYOUTS = {"blurred_side_fill", "blurred_mirror"}
+GRAPHIC_LAYOUTS = {"motion_graphic", "explainer", "emphasis_text", "lower_third"}
+STILL_MEDIA_TYPES = {"photo", "still", "image"}
+KEN_BURNS_MOVES = {"zoom_in", "zoom_out", "zoom-in", "zoom-out"}
+STRETCHED_LAYOUTS = {"stretched_blur", "stretched", "distort"}
+FIRST_30S = 30.0
+TWO_MINUTES = 120.0
+REST_GRAPHIC_GAP_SEC = 60.0
 
 
 def fail(errors: list[str]) -> None:
@@ -45,6 +54,25 @@ def layouts_alternate(layouts: list[str]) -> bool:
     return all(layouts[index] == (first if index % 2 == 0 else second) for index in range(len(layouts)))
 
 
+def is_still(clip: dict) -> bool:
+    return str(clip.get("media_type", "")).lower() in STILL_MEDIA_TYPES
+
+
+def is_graphic_moment(clip: dict) -> bool:
+    if clip.get("graphic_moment") is True:
+        return True
+    if clip.get("on_screen_text"):
+        return True
+    return str(clip.get("layout", "")) in GRAPHIC_LAYOUTS
+
+
+def plan_duration(plan: dict, clips: list[dict]) -> float:
+    if plan.get("duration_sec") is not None:
+        return float(plan["duration_sec"])
+    ends = [float(clip.get("start", 0)) + float(clip.get("duration_sec", 0)) for clip in clips]
+    return max(ends) if ends else 0.0
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Verify a Commentary edit plan.")
     parser.add_argument("edit_plan")
@@ -74,6 +102,14 @@ def main() -> None:
         errors.append("The rest of the video must carry 10% of editing effort.")
     if retention.get("save_strong_clip_for_end") is not False:
         errors.append("Do not save a strong clip for the end.")
+
+    graphics_frequency = plan.get("graphics_frequency", {})
+    if graphics_frequency.get("effort_first_30s_percent") != 70:
+        errors.append("Graphic effort in the first 30 seconds must be 70%.")
+    if graphics_frequency.get("effort_30s_to_2min_percent") != 20:
+        errors.append("Graphic effort from 0:30 to 2:00 must be 20%.")
+    if graphics_frequency.get("effort_rest_percent") != 10:
+        errors.append("Graphic effort after 2:00 must be 10%.")
 
     audio = plan.get("audio", {})
     if audio.get("background_music") is not False:
@@ -115,10 +151,16 @@ def main() -> None:
     layout = plan.get("layout", {})
     if layout.get("robotic_alternating_template") is not False:
         errors.append("Robotic alternating layout templates are not allowed.")
-    if layout.get("default_stretched_blur_padding") is not False:
-        errors.append("Do not default to stretched-blur padding on every non-16:9 asset.")
     if layout.get("crude_flat_box_framing") is not False:
         errors.append("Crude flat-box framing is not allowed.")
+    if layout.get("stretch_or_distort_subject") is not False:
+        errors.append("Do not stretch or distort the subject to fill 16:9.")
+    if layout.get("full_screen_16x9_default") is not True:
+        errors.append("Default most video clips and still images to clean full-screen 16:9.")
+    if layout.get("still_image_ken_burns") is not True:
+        errors.append("Still images must use a smooth Ken Burns zoom-in or zoom-out.")
+    if layout.get("non_16x9_blurred_side_fill") is not True:
+        errors.append("Non-16:9 clips and images must use clean blurred-side fill.")
 
     self_qa = plan.get("self_qa", {})
     if self_qa.get("frames_extracted_from_every_cut") is not True:
@@ -135,9 +177,9 @@ def main() -> None:
     last_by_source: dict[str, float] = {}
     overlay_count = 0
     layouts: list[str] = []
-    stretched_blur_count = 0
-    non_widescreen_count = 0
-    non_widescreen_blur_count = 0
+    widescreen_count = 0
+    widescreen_fullscreen_count = 0
+    graphic_starts: list[float] = []
 
     for clip in clips:
         clip_id = clip.get("id", "unknown")
@@ -181,10 +223,35 @@ def main() -> None:
             errors.append(f"{clip_id}: generic venue or stock B-roll padding is not allowed.")
         if clip.get("layout") == "crude_flat_box":
             errors.append(f"{clip_id}: crude flat-box framing is not allowed.")
+        if clip_layout in STRETCHED_LAYOUTS or clip.get("stretched") is True or clip.get("subject_distorted") is True:
+            errors.append(f"{clip_id}: do not stretch or distort the subject.")
         if clip.get("literal_cartoon_graphic") is True:
             errors.append(f"{clip_id}: do not replace real footage with a literal cartoon or icon graphic.")
         if clip.get("real_ambient_muted") is True:
             errors.append(f"{clip_id}: do not mute the real clip's ambient audio.")
+
+        if aspect == "16:9":
+            widescreen_count += 1
+            if clip_layout in FULL_SCREEN_LAYOUTS:
+                widescreen_fullscreen_count += 1
+        else:
+            if clip_layout not in BLURRED_SIDE_LAYOUTS:
+                errors.append(
+                    f"{clip_id}: non-16:9 assets must use clean blurred-side fill with a sharp unstretched center."
+                )
+            if clip.get("blurred_side_fill") is False:
+                errors.append(f"{clip_id}: non-16:9 assets must fill the sides with a blurred copy of the same asset.")
+            if clip.get("center_sharp_unstretched") is False:
+                errors.append(f"{clip_id}: keep the non-16:9 center sharp and unstretched.")
+
+        if is_still(clip):
+            ken_burns = str(clip.get("ken_burns", "")).lower()
+            if ken_burns not in KEN_BURNS_MOVES:
+                errors.append(
+                    f"{clip_id}: still images must use a smooth Ken Burns zoom-in toward center or zoom-out."
+                )
+            if clip.get("ken_burns_faces_saved") is False:
+                errors.append(f"{clip_id}: Ken Burns motion must keep heads and faces inside the frame.")
 
         if clip.get("floating_overlay") is True:
             overlay_count += 1
@@ -197,12 +264,8 @@ def main() -> None:
 
         if clip_layout:
             layouts.append(clip_layout)
-        if clip_layout == "stretched_blur":
-            stretched_blur_count += 1
-        if aspect and aspect != "16:9":
-            non_widescreen_count += 1
-            if clip_layout == "stretched_blur":
-                non_widescreen_blur_count += 1
+        if is_graphic_moment(clip):
+            graphic_starts.append(start)
 
         if source_id:
             previous_end = last_by_source.get(source_id)
@@ -222,10 +285,32 @@ def main() -> None:
         errors.append("Most shots must be clean visuals. Too many clips use a floating overlay.")
     if layouts_alternate(layouts):
         errors.append("Clip layouts alternate in a robotic template. Vary the shots.")
-    if clips and stretched_blur_count == len(clips):
-        errors.append("Do not put every clip on stretched-blur padding.")
-    if non_widescreen_count and non_widescreen_blur_count == non_widescreen_count:
-        errors.append("Do not default every non-16:9 asset to stretched-blur padding.")
+    if widescreen_count and widescreen_fullscreen_count / widescreen_count <= 0.5:
+        errors.append("Most 16:9 clips and still images must be clean full-screen.")
+
+    duration_sec = plan_duration(plan, clips)
+    first_graphics = [start for start in graphic_starts if start < FIRST_30S]
+    mid_graphics = [start for start in graphic_starts if FIRST_30S <= start < TWO_MINUTES]
+    rest_graphics = sorted(start for start in graphic_starts if start >= TWO_MINUTES)
+
+    if duration_sec >= FIRST_30S or first_graphics or graphic_starts:
+        if not 1 <= len(first_graphics) <= 2:
+            errors.append(
+                "First 30 seconds need 1 to 2 high-impact motion-graphic or emphasis-text moments, mixed with clean real clips."
+            )
+    if len(mid_graphics) > 2:
+        errors.append("From 0:30 to 2:00, use at most 2 purposeful graphics, and only when a real stat, ranking, timeline, or comparison earns them.")
+    if rest_graphics:
+        rest_duration = max(duration_sec - TWO_MINUTES, 0.0)
+        max_rest = 1 if rest_duration <= REST_GRAPHIC_GAP_SEC else int((rest_duration + REST_GRAPHIC_GAP_SEC - 1) // REST_GRAPHIC_GAP_SEC)
+        if rest_duration <= 0:
+            errors.append("Graphics after the video ends are not allowed.")
+        elif len(rest_graphics) > max_rest:
+            errors.append("After 2:00, use at most 1 graphic every 60 to 90 seconds, or only for a major turning point.")
+        for earlier, later in zip(rest_graphics, rest_graphics[1:]):
+            if later - earlier < REST_GRAPHIC_GAP_SEC:
+                errors.append("After 2:00, graphics must be at least 60 seconds apart.")
+                break
 
     if errors:
         fail(errors)

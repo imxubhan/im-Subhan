@@ -108,6 +108,81 @@ class VerifyEditPlanTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("ambient audio", result.stdout)
 
+    def test_missing_opening_graphic_fails(self) -> None:
+        plan = copy.deepcopy(self.plan)
+        plan["clips"][1]["graphic_moment"] = False
+        plan["clips"][1]["on_screen_text"] = []
+        plan["clips"][1]["floating_overlay"] = False
+        result = run_plan(plan)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("First 30 seconds", result.stdout)
+
+    def test_too_many_opening_graphics_fails(self) -> None:
+        plan = copy.deepcopy(self.plan)
+        for index, start in enumerate((18.0, 24.0), start=1):
+            extra = copy.deepcopy(plan["clips"][0])
+            extra["id"] = f"open-graphic-{index}"
+            extra["source_id"] = f"open-graphic-source-{index}"
+            extra["start"] = start
+            extra["speaking"] = False
+            extra["duration_sec"] = 3.0
+            extra["graphic_moment"] = True
+            extra["on_screen_text"] = ["NO. 15"]
+            plan["clips"].append(extra)
+        result = run_plan(plan)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("First 30 seconds", result.stdout)
+
+    def test_too_many_mid_graphics_fails(self) -> None:
+        plan = copy.deepcopy(self.plan)
+        for index, start in enumerate((40.0, 55.0, 70.0), start=1):
+            extra = copy.deepcopy(plan["clips"][3])
+            extra["id"] = f"mid-graphic-{index}"
+            extra["source_id"] = f"mid-graphic-source-{index}"
+            extra["start"] = start
+            extra["graphic_moment"] = True
+            extra["on_screen_text"] = ["NO. 15"]
+            plan["clips"].append(extra)
+        result = run_plan(plan)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("0:30 to 2:00", result.stdout)
+
+    def test_rest_graphics_too_frequent_fails(self) -> None:
+        plan = copy.deepcopy(self.plan)
+        for index, start in enumerate((130.0, 150.0), start=1):
+            extra = copy.deepcopy(plan["clips"][3])
+            extra["id"] = f"rest-graphic-{index}"
+            extra["source_id"] = f"rest-graphic-source-{index}"
+            extra["start"] = start
+            extra["graphic_moment"] = True
+            extra["on_screen_text"] = ["NO. 15"]
+            plan["clips"].append(extra)
+        result = run_plan(plan)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("After 2:00", result.stdout)
+
+    def test_non_16x9_without_blurred_sides_fails(self) -> None:
+        plan = copy.deepcopy(self.plan)
+        plan["clips"][2]["layout"] = "full_frame"
+        plan["clips"][2]["blurred_side_fill"] = False
+        result = run_plan(plan)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("blurred-side fill", result.stdout)
+
+    def test_stretched_subject_fails(self) -> None:
+        plan = copy.deepcopy(self.plan)
+        plan["clips"][2]["stretched"] = True
+        result = run_plan(plan)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("stretch", result.stdout)
+
+    def test_still_without_ken_burns_fails(self) -> None:
+        plan = copy.deepcopy(self.plan)
+        plan["clips"][3]["ken_burns"] = ""
+        result = run_plan(plan)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Ken Burns", result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

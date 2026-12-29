@@ -50,6 +50,8 @@ A passing plan must:
 - take ambient bursts only from the real audio of the footage on screen
 - use no cartoon or icon graphics in place of real footage
 - use no generic venue padding and no crude flat-box framing
+- follow the 70/20/10 graphic-frequency split
+- default most 16:9 clips and stills to full-screen, give still images a Ken Burns zoom, and fill non-16:9 assets with clean blurred sides
 - use no narration captions, speaker name tags, or text-box / badge spam
 - copy every on-screen number verbatim from the script or a verified source
 - keep standard clips at 6 seconds or less
