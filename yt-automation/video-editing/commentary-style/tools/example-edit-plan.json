@@ -14,6 +14,11 @@
     "effort_rest_percent": 10,
     "save_strong_clip_for_end": false
   },
+  "graphics_frequency": {
+    "effort_first_30s_percent": 70,
+    "effort_30s_to_2min_percent": 20,
+    "effort_rest_percent": 10
+  },
   "audio": {
     "background_music": false,
     "stock_sfx": false,
@@ -41,8 +46,11 @@
   },
   "layout": {
     "robotic_alternating_template": false,
-    "default_stretched_blur_padding": false,
-    "crude_flat_box_framing": false
+    "crude_flat_box_framing": false,
+    "stretch_or_distort_subject": false,
+    "full_screen_16x9_default": true,
+    "still_image_ken_burns": true,
+    "non_16x9_blurred_side_fill": true
   },
   "self_qa": {
     "frames_extracted_from_every_cut": true,
@@ -68,6 +76,7 @@
       "floating_overlay": false,
       "visual_matches_phrase": true,
       "media_type": "video",
+      "graphic_moment": false,
       "on_screen_text": []
     },
     {
@@ -83,11 +92,12 @@
       "logo_blurred_if_needed": true,
       "broadcast_ui_cleared": true,
       "mirrored": false,
-      "layout": "framed",
+      "layout": "full_frame",
       "aspect": "16:9",
       "floating_overlay": true,
       "visual_matches_phrase": true,
       "media_type": "video",
+      "graphic_moment": true,
       "on_screen_text": ["NO. 15"]
     },
     {
@@ -103,11 +113,38 @@
       "logo_blurred_if_needed": true,
       "broadcast_ui_cleared": true,
       "mirrored": true,
-      "layout": "full_frame",
+      "layout": "blurred_side_fill",
       "aspect": "9:16",
+      "blurred_side_fill": true,
+      "center_sharp_unstretched": true,
+      "stretched": false,
       "floating_overlay": false,
       "visual_matches_phrase": true,
       "media_type": "video",
+      "graphic_moment": false,
+      "on_screen_text": []
+    },
+    {
+      "id": "star-still-1",
+      "source_id": "star-photo-d",
+      "start": 42.0,
+      "duration_sec": 4.0,
+      "speaking": false,
+      "screen_break": false,
+      "crop_percent": 12,
+      "faces_saved": true,
+      "frames_checked_for_faces": true,
+      "logo_blurred_if_needed": true,
+      "broadcast_ui_cleared": true,
+      "mirrored": false,
+      "layout": "full_frame",
+      "aspect": "16:9",
+      "ken_burns": "zoom_in",
+      "ken_burns_faces_saved": true,
+      "floating_overlay": false,
+      "visual_matches_phrase": true,
+      "media_type": "photo",
+      "graphic_moment": false,
       "on_screen_text": []
     }
   ]

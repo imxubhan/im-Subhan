@@ -61,10 +61,11 @@ Style boards folder: [style-boards](https://drive.google.com/drive/folders/1MuO9
 - Every number, date, view count, ranking, or quote on screen must come verbatim from the script or a verified source. Never invent, round up, or inflate a stat.
 - Lower-third text is a short fact, ranking, score, or punchline.
 - Motion graphics are only for stats, rankings, timelines, comparisons, and tactical or technical explainers. Never draw a cartoon or icon for something already in the real Tennis footage.
+- Follow the shared 70/20/10 graphic-frequency split: 1 to 2 high-impact graphic or emphasis-text moments in the first 30 seconds; 1 to 2 purposeful Tennis graphics from 0:30 to 2:00 only when a ranking, score, timeline, or comparison earns them; at most 1 graphic every 60 to 90 seconds after 2:00, or only for a major turning point.
 
 ## Clip framing
 
-Use framing when a raw clip needs a designed background, especially speaking clips and vertical social clips.
+Default most Tennis clips and stills to clean full-screen 16:9. Use designed framing when a beat earns a broadcast-grade frame. Vertical social clips use clean blurred-side fill.
 
 Benchmarks, not closed templates:
 
@@ -78,9 +79,12 @@ Tennis framing notes:
 - After crop, check the actual cropped or rendered frames, or face bounding boxes. Do not ship a partial or beheaded face.
 - Crop or blur every leftover broadcast overlay: score bugs, serve-speed boxes, chyrons, clocks, and corner watermarks.
 - If a speaking clip needs more than 6 seconds of audio, break the screen with a related still, score graphic, or B-roll of the same player. Audio may continue up to 12 seconds.
-- Vertical TikTok, Instagram, or fan clips may use the blurred-mirror portrait treatment or a fresh frame at the same quality bar. Do not default to stretched-blur padding on every non-16:9 asset.
-- Do not alternate full-screen clip and bordered blur-box every 3 to 5 seconds. Vary clean full-frame shots, intentional framing, and purposeful motion graphics.
-- Never slap crude plain colored boxes, such as thin white or green frames on a flat purple or solid background. Default to clean full-frame footage, or use broadcast-grade framing with depth and shadow.
+- Default most Tennis video clips and still images to clean full-screen 16:9.
+- Still images must use a smooth zoom-in toward center or zoom-out (subtle Ken Burns motion). Keep every player's head and face, and the hitting arm, safely inside the frame for the whole move.
+- Vertical TikTok, Instagram, fan clips, and 4:5 portrait photos are not 16:9. Fill the left and right sides with a clean blurred copy of the same clip or image, and keep the center sharp and unstretched. Clean blurred-side fill is the standard treatment for non-16:9 Tennis assets. The blurred-mirror portrait sample remains a quality benchmark, not a repeating bordered-card template.
+- Never stretch or distort the player to force a 16:9 frame.
+- Do not alternate a full-screen clip and a yellow-bordered card plus text box every 3 to 5 seconds. Vary clean full-screen shots, blurred-side fills, intentional framing, and purposeful motion graphics.
+- Never slap crude plain colored boxes, such as thin white or green frames on a flat purple or solid background. Default to clean full-screen footage, or use broadcast-grade framing with depth and shadow when a beat earns it.
 - Recolor frames and backgrounds to the chosen Tennis board. Do not keep a sample's original palette if it fights the board.
 - Whenever the same source video is reused in the same edit, mirror it horizontally or give that reuse a distinct visual treatment.
 

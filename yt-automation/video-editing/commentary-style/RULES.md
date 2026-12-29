@@ -11,6 +11,10 @@ Follow the study, work, and self-QA playbook in `SKILL.md`. Rules without that o
 - Put **10% of editing effort on the rest of the video**.
 - Do **not** save a strong clip for the end. Most viewers drop before the end.
 - The opening must carry the strongest available real clip, motion, and hook that fit the title and script.
+- Apply the same **70/20/10** split to how often motion graphics, emphasis text, and explainer graphics appear:
+  - **First 30 seconds (70% of graphic effort):** highest visual craft and punch. Use **1 to 2 high-impact moments** — a clean explainer or motion graphic, or a punchy emphasis-text hit — mixed with clean real clips. Never put a text box on every cut.
+  - **0:30 to 2:00 (20% of graphic effort):** selective. Use **1 to 2 purposeful graphics** across this 90-second stretch, only when a real stat, ranking, timeline, or comparison earns it.
+  - **2:00 to the end (10% of graphic effort):** minimal. At most **1 graphic every 60 to 90 seconds**, or only for a major turning point. Clean real clips and B-roll carry the rest.
 
 ## 2. Real clips are the number-one driver
 
@@ -115,6 +119,7 @@ Follow this order:
 - **No text-box or badge spam.** Floating boxes, fact badges, and corner cards on most shots are disguised captions.
 - Most shots should be clean visuals with no floating card or box.
 - Reserve on-screen text and motion graphics for selective punchlines, key milestones, or real data moments. Do not repeat every narration phrase.
+- Follow the 70/20/10 graphic-frequency split in section 1. The first 30 seconds get 1 to 2 high-impact graphic or emphasis-text moments. From 0:30 to 2:00, use 1 to 2 purposeful graphics only when a real stat, ranking, timeline, or comparison earns them. After 2:00, use at most 1 graphic every 60 to 90 seconds, or only for a major turning point.
 - Motion graphics are only for stats, rankings, timelines, comparisons, and tactical or technical explainers.
 - Never generate a literal cartoon or icon graphic, such as drawing red and green balloons on a grid, for something that already exists in the real video or photos.
 - Every number, date, view count, ranking, or quote on screen must come **verbatim** from the script or a verified source. Never invent, round up, or inflate a stat.
@@ -127,11 +132,13 @@ The 8 shared reference video samples are **examples and quality benchmarks**. Th
 
 The AI editor should also create original explainers, motion graphics, and framings at the same quality bar to fit each script.
 
-- Do not fall into a robotic alternating template, such as full-screen clip, then a bordered box on a stretched Gaussian-blurred background, every 3 to 5 seconds.
-- Do not default to stretched-blur padding on every non-16:9 asset.
+- Default most video clips and still images to clean **full-screen 16:9**.
+- Still images must use a **smooth zoom-in toward center or zoom-out** (subtle Ken Burns motion) so they never sit dead static. Keep every person's head and face safely inside the frame for the whole move.
+- Whenever a video clip or image is **not 16:9** — for example a vertical 9:16 social clip or a 4:5 portrait photo — fill the left and right sides with a **clean blurred copy of the same clip or image**. Keep the center sharp and unstretched. Clean blurred-side fill is the standard treatment for non-16:9 assets.
+- Never stretch or distort the subject to force a 16:9 frame.
 - Never slap crude plain colored boxes, such as thin white or green frames on a flat purple or solid background.
-- Default to clean full-frame footage, or use intentional broadcast-grade framing with depth and shadow as in the reference samples.
-- Vary clean full-frame shots, intentional framing styles, and purposeful motion graphics.
+- Do not fall into a robotic alternating template, such as a full-screen clip, then a yellow-bordered card plus text box, every 3 to 5 seconds.
+- Use intentional broadcast-grade framing with depth and shadow as in the reference samples when a beat earns a designed frame. Vary clean full-screen shots, blurred-side fills for non-16:9 assets, intentional framing, and purposeful motion graphics.
 
 ## 14. Transitions and subscribe pop-ups
 
@@ -154,6 +161,6 @@ The full playbook is in `SKILL.md`. These operating rules are mandatory:
 - Read the full script first. Run word-level timestamp alignment on the voiceover. Lock every literal visual cue and every exact number, date, ranking, or quote into a fact-locked beat sheet before downloading or cutting.
 - Hunt deeply across X, TikTok, Instagram, and Facebook before falling back to YouTube. Do not pad with unrelated match B-roll.
 - Work in this order: beat sheet and fact lock, source frame audit, clean-first assembly, then mandatory self-QA.
-- Default to clean full-frame visuals. Add motion graphics or framing only when the beat earns it.
-- Do not take the common AI shortcuts listed in `SKILL.md`: overlay loops, default blur padding, crude flat-box frames, cartoon stand-ins for real footage, generic venue padding, blind auto-crop, leftover broadcast UI, mismatched B-roll, rounded stats, background music, whoosh or pop SFX, muted real-clip audio, or shipping the first unchecked render.
-- Before delivery, extract frames or a contact sheet from every cut of the rendered video. Inspect every cut for intact faces, zero broadcast UI, zero caption-like box spam, verbatim script numbers, literal phrase-to-visual match, mirrored reuses, real star footage instead of generic venue padding, and clean audio with unmuted real-clip ambience and zero synthetic SFX. Fix every failure before delivering.
+- Default to clean full-screen 16:9 visuals. Give still images a smooth Ken Burns zoom. Fill non-16:9 assets with a clean blurred copy of the same clip or image. Add motion graphics or designed framing only when the beat earns it, and follow the 70/20/10 graphic-frequency split.
+- Do not take the common AI shortcuts listed in `SKILL.md`: overlay loops, stretched or distorted subjects, crude flat-box frames, a repeating yellow-bordered card plus text-box template, cartoon stand-ins for real footage, generic venue padding, blind auto-crop, leftover broadcast UI, mismatched B-roll, rounded stats, background music, whoosh or pop SFX, muted real-clip audio, or shipping the first unchecked render.
+- Before delivery, extract frames or a contact sheet from every cut of the rendered video. Inspect every cut for intact faces, zero broadcast UI, zero caption-like box spam, verbatim script numbers, literal phrase-to-visual match, mirrored reuses, real star footage instead of generic venue padding, full-screen 16:9 defaults, Ken Burns motion on stills, clean blurred-side fill on non-16:9 assets, 70/20/10 graphic frequency, and clean audio with unmuted real-clip ambience and zero synthetic SFX. Fix every failure before delivering.

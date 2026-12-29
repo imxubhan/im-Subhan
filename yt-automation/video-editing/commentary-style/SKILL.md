@@ -46,9 +46,9 @@ Do this before downloading a pile of clips or cutting anything.
 
 Work in this order. Do not jump to a repeating layout loop.
 
-1. **Beat sheet and fact lock.** Put 70% of craft on the first 30 seconds, 20% on the first 2 minutes, and 10% on the rest.
-2. **Source frame audit.** Inspect the actual clips and photos before editing. Check resolution, every person's face, broadcast UI, and whether the frame fits the spoken phrase.
-3. **Clean-first assembly.** Default to clean full-frame visuals. Add motion graphics or framing only when the beat earns it. Never use one treatment as a repeating loop.
+1. **Beat sheet and fact lock.** Put 70% of craft on the first 30 seconds, 20% on the first 2 minutes, and 10% on the rest. Apply the same 70/20/10 split to motion graphics, emphasis text, and explainer graphics.
+2. **Source frame audit.** Inspect the actual clips and photos before editing. Check resolution, every person's face, broadcast UI, aspect ratio, and whether the frame fits the spoken phrase.
+3. **Clean-first assembly.** Default to clean full-screen 16:9 visuals. Give still images a smooth Ken Burns zoom. Fill non-16:9 assets with a clean blurred copy of the same clip or image. Add motion graphics or designed framing only when the beat earns it. Never use one treatment as a repeating loop.
 4. **Mandatory visual and audio self-QA.** Inspect the rendered video before delivery. See the anti-shortcut section below.
 
 ## Step 1. Read the script, title, and voiceover
@@ -83,6 +83,12 @@ Effort split:
 - **70%** of editing effort on the first 30 seconds
 - **20%** on the first 2 minutes
 - **10%** on the rest of the video
+
+Apply the same 70/20/10 split to motion graphics, emphasis text, and explainer graphics:
+
+- **First 30 seconds (70% of graphic effort):** 1 to 2 high-impact moments — a clean explainer or motion graphic, or a punchy emphasis-text hit — mixed with clean real clips. Never a text box on every cut.
+- **0:30 to 2:00 (20% of graphic effort):** 1 to 2 purposeful graphics across this 90-second stretch, only when a real stat, ranking, timeline, or comparison earns it.
+- **2:00 to the end (10% of graphic effort):** at most 1 graphic every 60 to 90 seconds, or only for a major turning point. Clean real clips and B-roll carry the rest.
 
 Do **not** save a strong clip for the end. Most viewers drop before the end.
 
@@ -178,6 +184,7 @@ Text and graphics:
 - No text-box or badge spam. Floating boxes, fact badges, and corner cards on most shots are disguised captions.
 - Most shots should be clean visuals with no floating card or box.
 - Reserve on-screen text and motion graphics for selective punchlines, key milestones, or real data moments. Do not repeat every narration phrase.
+- Follow the 70/20/10 graphic-frequency split: 1 to 2 high-impact graphic or emphasis-text moments in the first 30 seconds; 1 to 2 purposeful graphics from 0:30 to 2:00 only when a real stat, ranking, timeline, or comparison earns them; at most 1 graphic every 60 to 90 seconds after 2:00, or only for a major turning point.
 - Motion graphics are only for stats, rankings, timelines, comparisons, and tactical or technical explainers.
 - Never generate a literal cartoon or icon graphic, such as drawing red and green balloons on a grid, for something that already exists in the real video or photos.
 - Every number, date, view count, ranking, or quote on screen must come verbatim from the script or a verified source. Never invent, round up, or inflate a stat.
@@ -189,11 +196,13 @@ Creative freedom:
 - Watch the 8 shared samples as quality benchmarks.
 - Do not treat them as the only allowed layouts.
 - Create original explainers, motion graphics, and framings at the same quality bar to fit the script.
-- Do not fall into a robotic alternating template, such as full-screen clip, then a bordered box on a stretched Gaussian-blurred background, every 3 to 5 seconds.
-- Do not default to stretched-blur padding on every non-16:9 asset.
+- Default most video clips and still images to clean full-screen 16:9.
+- Still images must use a smooth zoom-in toward center or zoom-out animation (subtle Ken Burns motion) so they never sit dead static. Keep every person's head and face safely inside the frame for the whole move.
+- Whenever a video clip or image is not 16:9, such as a vertical 9:16 social clip or a 4:5 portrait photo, fill the left and right sides with a clean blurred copy of the same clip or image. Keep the center sharp and unstretched. Clean blurred-side fill is the standard treatment for non-16:9 assets.
+- Never stretch or distort the subject to force a 16:9 frame.
 - Never slap crude plain colored boxes, such as thin white or green frames on a flat purple or solid background.
-- Default to clean full-frame footage, or use intentional broadcast-grade framing with depth and shadow as in the reference samples.
-- Vary clean full-frame shots, intentional framing styles, and purposeful motion graphics.
+- Do not fall into a robotic alternating template, such as a full-screen clip, then a yellow-bordered card plus text box, every 3 to 5 seconds.
+- Use intentional broadcast-grade framing with depth and shadow as in the reference samples when a beat earns a designed frame. Vary clean full-screen shots, blurred-side fills for non-16:9 assets, intentional framing, and purposeful motion graphics.
 
 Transitions and subscribe pop-ups are deprioritized. Keep cuts tight and clean.
 
@@ -238,8 +247,11 @@ Full visual specs are in `resources/DRIVE_SAMPLES.md`. Tennis breakdowns are in 
 These are the shortcuts that showed up in real tests. Do not take them.
 
 - Looping a programmatic box or badge overlay on every cut because it is easy in code. That turns overlays into disguised captions.
-- Defaulting to stretched Gaussian-blur padding on every non-16:9 image or clip.
+- Putting a text box, motion graphic, or explainer on every cut, or ignoring the 70/20/10 graphic-frequency split.
+- Stretching or distorting a non-16:9 clip or image to fill 16:9, instead of filling the sides with a clean blurred copy of the same asset.
+- Leaving a still image dead static, with no smooth Ken Burns zoom-in toward center or zoom-out.
 - Slapping crude plain colored boxes, such as thin white or green frames on a flat purple or solid background.
+- Repeating a yellow-bordered card plus text-box template on every cut.
 - Generating a literal cartoon or icon graphic for something that already exists in the real video or photos.
 - Padding the intro with generic dark stadium or venue B-roll when real clips or photos of the main star exist.
 - Blindly auto-cropping without inspecting frames, which chops off heads or faces of secondary people.
@@ -264,8 +276,9 @@ Do not deliver the first render.
    - every on-screen number, date, view count, ranking, or quote matches the script verbatim
    - the visual at that second matches the spoken phrase, including named details and "watch the clip" lines
    - reused source videos are mirrored or given a distinct visual treatment
-   - layouts vary; no robotic alternating template, crude flat-box frames, or generic venue padding
-   - motion graphics are used only for stats, rankings, timelines, comparisons, or tactical explainers, never as cartoon stand-ins for real footage
+   - layouts vary; no robotic alternating template, crude flat-box frames, stretched subjects, or generic venue padding
+   - most shots are clean full-screen 16:9; still images have a smooth Ken Burns zoom with faces still inside the frame; non-16:9 assets use clean blurred-side fill with a sharp unstretched center
+   - motion graphics, emphasis text, and explainer graphics follow the 70/20/10 frequency split, and are used only for stats, rankings, timelines, comparisons, or tactical explainers, never as cartoon stand-ins for real footage
 3. Listen to the mix. Confirm narration is at -16 LUFS, there is no background music, and the audio has zero synthetic or stock SFX, including whooshes and pops. Real clip ambient audio stays unmuted.
 4. Fix every failure, re-render, and inspect again. Only then deliver.
 
@@ -276,6 +289,7 @@ Do not deliver the first render.
 - [ ] Sourced clips and photos were frame-audited for resolution, faces, broadcast UI, and phrase fit before editing.
 - [ ] Word-level transcript exists, and every cut matches the spoken phrase.
 - [ ] 70% of the strongest work is in the first 30 seconds. No strong clip was saved for the end.
+- [ ] Graphic frequency follows 70/20/10: 1 to 2 high-impact moments in the first 30 seconds, 1 to 2 purposeful graphics from 0:30 to 2:00, and at most 1 graphic every 60 to 90 seconds after 2:00.
 - [ ] Real clips were searched across X, TikTok, Instagram, and Facebook, not only YouTube highlights.
 - [ ] No news-channel footage is used.
 - [ ] Title hook was judged as clickbait or real to the angle, and tone matches the video.
@@ -289,10 +303,12 @@ Do not deliver the first render.
 - [ ] Off-court or viral narration is not covered with random on-court match B-roll.
 - [ ] If one star owns 80% to 90% of the script, that star owns 70% to 90% of the visuals. The intro is not padded with generic venue B-roll when real star footage exists.
 - [ ] No narration captions. No speaker name tags. No text-box or badge spam.
-- [ ] Most shots are clean visuals. On-screen text is reserved for selective punchlines, milestones, or real data.
+- [ ] Most shots are clean full-screen 16:9 visuals. On-screen text is reserved for selective punchlines, milestones, or real data.
+- [ ] Still images use a smooth zoom-in toward center or zoom-out. Heads and faces stay inside the frame.
+- [ ] Non-16:9 clips and images use clean blurred-side fill of the same asset. The center stays sharp and unstretched.
 - [ ] Motion graphics are only for stats, rankings, timelines, comparisons, or tactical explainers. No cartoon or icon stand-in for real footage.
 - [ ] Every on-screen number, date, view count, ranking, or quote is verbatim from the script or a verified source.
-- [ ] Layouts vary. No robotic alternating template. No default stretched-blur padding. No crude flat-box framing.
+- [ ] Layouts vary. No robotic alternating template. No stretched or distorted subjects. No crude flat-box framing. No repeating yellow-bordered card plus text-box template.
 - [ ] No background music. No stock or synthetic sound effects, including whooshes and pops.
 - [ ] Narration is at -16 LUFS.
 - [ ] Real clip ambient audio stays unmuted. Ambient bursts are real audio from the footage on screen and last 2 to 3 seconds.
