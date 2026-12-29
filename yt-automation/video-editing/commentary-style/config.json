@@ -1,6 +1,6 @@
 {
   "style": "commentary",
-  "version": 4,
+  "version": 5,
   "description": "Shared Commentary editing parameters and guardrails for faceless YouTube commentary videos.",
   "sport_folders": ["tennis"],
   "future_sport_folders": ["nfl", "wnba", "f1"],
@@ -35,12 +35,45 @@
     "read_full_script_before_cutting": true,
     "word_level_alignment_before_cutting": true,
     "fact_locked_beat_sheet_before_sourcing": true,
+    "creative_editing_outline_before_heavy_downloads": true,
+    "outline_requires_primary_and_backup_for_every_visual": true,
+    "wait_for_outline_approval_before_assemble_and_render": true,
+    "skip_outline_review_only_if_user_explicitly_says_so": true,
     "hunt_social_before_youtube_fallback": true,
     "source_frame_audit_before_editing": true,
     "clean_first_assembly": true,
     "mandatory_pre_delivery_self_qa": true,
     "extract_frames_from_every_cut": true,
     "do_not_deliver_first_unchecked_render": true
+  },
+  "creative_outline": {
+    "draft_after_samples_script_and_timestamps": true,
+    "draft_before_heavy_downloads_editing_or_rendering": true,
+    "map_real_clips": true,
+    "map_broll_and_stills_with_ken_burns": true,
+    "map_graphics_following_70_20_10": true,
+    "map_added_value_over_clips": true,
+    "added_value_includes": [
+      "intentional_framing",
+      "real_ambient_crowd_bursts_2_to_3s",
+      "visual_contrast_beats",
+      "pacing_shifts"
+    ],
+    "detail_first_30s": "beat_by_beat",
+    "detail_30s_to_2min": "key_beats",
+    "detail_rest": "section_blocks",
+    "every_real_clip_or_specific_visual_needs_primary_and_backup": true,
+    "primary_prefer_small_account_unseen_social": true,
+    "primary_platforms": ["x", "tiktok", "instagram", "facebook"],
+    "primary_prefer_over_mainstream_youtube_highlights": true,
+    "backup_examples": [
+      "alternate_real_clip_angle",
+      "verified_social_photo_with_smooth_zoom",
+      "clean_matching_broll"
+    ],
+    "forbid_stall_hallucinate_or_unrelated_match_footage": true,
+    "present_to_user_and_wait_for_approval": true,
+    "assemble_or_render_before_approval": false
   },
   "retention": {
     "effort_first_30s_percent": 70,

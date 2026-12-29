@@ -16,7 +16,7 @@ Read these files before cutting:
 
 The 8 Drive samples are examples and quality benchmarks. They are not a closed template list. Design fresh visuals to fit the script, at the same quality bar.
 
-Work like a human editor. Study first, lock the facts, inspect real frames, assemble clean, then inspect the render. Do not skip ahead to code shortcuts.
+Work like a human editor. Study first, lock the facts, draft a Creative Editing Outline, wait for approval, inspect real frames, assemble clean, then inspect the render. Do not skip ahead to code shortcuts.
 
 ## Drive roots
 
@@ -40,16 +40,19 @@ Do this before downloading a pile of clips or cutting anything.
    - every literal visual cue, such as "yellow wall", "shiny letters", or "Watch the clip closely"
    - every exact number, date, view count, ranking, score, and quote
    - the first 30 seconds, the first 2 minutes, and the rest
-4. Hunt deeply across X, TikTok, Instagram, and Facebook for real or rare clips. Use YouTube only after that search. Do not pad with unrelated match B-roll.
+4. Hunt deeply across X, TikTok, Instagram, and Facebook for real or rare clips. Use YouTube only after that search. Do not pad with unrelated match B-roll. Search enough to name targets. Do not download heavy assets yet.
+5. Draft a Creative Editing Outline. Map every real clip, matching B-roll, still image, graphic, and added-value beat. Give every planned real clip or specific visual a primary target and a backup alternative. See the outline and approval gate below.
+6. Present the outline to the user. Wait for review, feedback, or approval before downloading heavy assets, assembling, or rendering, unless the user explicitly says to skip outline review and render directly.
 
 ### Execution discipline
 
 Work in this order. Do not jump to a repeating layout loop.
 
 1. **Beat sheet and fact lock.** Put 70% of craft on the first 30 seconds, 20% on the first 2 minutes, and 10% on the rest. Apply the same 70/20/10 split to motion graphics, emphasis text, and explainer graphics.
-2. **Source frame audit.** Inspect the actual clips and photos before editing. Check resolution, every person's face, broadcast UI, aspect ratio, and whether the frame fits the spoken phrase.
-3. **Clean-first assembly.** Default to clean full-screen 16:9 visuals. Give still images a smooth Ken Burns zoom. Fill non-16:9 assets with a clean blurred copy of the same clip or image. Add motion graphics or designed framing only when the beat earns it. Never use one treatment as a repeating loop.
-4. **Mandatory visual and audio self-QA.** Inspect the rendered video before delivery. See the anti-shortcut section below.
+2. **Creative Editing Outline and approval.** Draft the outline at 70/20/10 detail, present it, and wait. Do not assemble or render before that gate, unless the user explicitly skips outline review.
+3. **Source frame audit.** After approval, download the planned assets. Inspect the actual clips and photos before editing. Check resolution, every person's face, broadcast UI, aspect ratio, and whether the frame fits the spoken phrase.
+4. **Clean-first assembly.** Default to clean full-screen 16:9 visuals. Give still images a smooth Ken Burns zoom. Fill non-16:9 assets with a clean blurred copy of the same clip or image. Add motion graphics or designed framing only when the beat earns it. Never use one treatment as a repeating loop.
+5. **Mandatory visual and audio self-QA.** Inspect the rendered video before delivery. See the anti-shortcut section below.
 
 ## Step 1. Read the script, title, and voiceover
 
@@ -65,6 +68,7 @@ Work in this order. Do not jump to a repeating layout loop.
    - every literal visual cue the narrator names
    - every exact number, date, view count, ranking, score, and quote
 4. Write those marks into a fact-locked beat sheet. Do not start picture editing from an untimed script or an unlocked fact list.
+5. After the beat sheet, draft the Creative Editing Outline and wait for approval before downloading heavy assets, assembling, or rendering.
 
 ## Step 2. Load shared rules and the sport folder
 
@@ -120,7 +124,35 @@ Intro placement:
 - Protect the curiosity gap in the intro. Hint at the deeper reason. Do not reveal the payoff too early.
 - If no clip matches a deeper tease, fall back to a familiar positive clip that represents the surface idea, used for contrast.
 
+## Creative Editing Outline and approval gate
+
+Draft this outline after the samples, the full script, the word-level timestamps, and the fact-locked beat sheet. Draft it **before** downloading heavy assets, editing, or rendering.
+
+Keep the outline scannable. Map:
+
+- where every **real clip** goes
+- where **matching B-roll** and **still images** go, with a smooth center zoom-in or zoom-out on stills
+- where **motion graphics, emphasis text, and explainer graphics** go, following the 70/20/10 graphic-frequency split
+- where the editor will **add value over clips**: intentional framing, 2 to 3 second real ambient crowd bursts, visual contrast beats, and pacing shifts
+
+Scale the outline detail to the 70/20/10 effort split so the user can review it quickly:
+
+- **First 30 seconds (70%):** detailed beat-by-beat plan
+- **0:30 to 2:00 (20%):** concise key beats
+- **2:00 to the end (10%):** high-level section blocks
+
+For every planned real clip or specific visual, name **both**:
+
+- **Primary target:** prioritize new, hidden, unseen clips from small accounts across X, TikTok, Instagram, and Facebook. Prefer raw fan reactions, court-side or behind-the-scenes clips, and smaller creators over recycled mainstream YouTube highlights.
+- **Backup alternative:** a concrete fallback if the primary is genuinely unavailable after a thorough search. Use an alternate real clip angle, a verified social photo with a smooth zoom, or clean matching B-roll. Never stall, invent a clip, or drop in unrelated match footage.
+
+Present the Creative Editing Outline to the user. Wait for review, feedback, or approval before assembling and rendering. Skip this wait only if the user explicitly says to skip outline review and render directly.
+
+Write the same outline into the edit plan JSON so `tools/verify_edit_plan.py` can check it.
+
 ## Step 4. Source real clips and raw social footage
+
+Download heavy assets only after the Creative Editing Outline is approved, unless the user explicitly skipped outline review.
 
 Search all of these, not YouTube alone:
 
@@ -261,6 +293,8 @@ These are the shortcuts that showed up in real tests. Do not take them.
 - Sneaking in upbeat background music, transition whoosh or pop SFX, or synthetic crowd cheers instead of keeping the real clip audio.
 - Muting the real clip's ambient audio.
 - Delivering the first render without inspecting extracted frames of every cut.
+- Downloading a pile of clips, assembling, or rendering before the Creative Editing Outline is approved.
+- Locking the plan to one clip with no backup, then stalling, inventing footage, or dropping in unrelated match B-roll when that clip is missing.
 
 If a step is easy to automate and hard to notice, inspect it by eye.
 
@@ -286,6 +320,9 @@ Do not deliver the first render.
 
 - [ ] Drive samples or `resources/samples.json` specs were studied before cutting.
 - [ ] A fact-locked beat sheet exists, with literal visual cues and exact numbers locked before sourcing.
+- [ ] A Creative Editing Outline was drafted before heavy downloads, editing, or rendering. First 30 seconds are beat-by-beat, 0:30 to 2:00 are key beats, and 2:00 to the end are section blocks.
+- [ ] Every planned real clip or specific visual has a primary target and a concrete backup alternative.
+- [ ] The user reviewed and approved the outline, or explicitly skipped outline review and asked to render directly.
 - [ ] Sourced clips and photos were frame-audited for resolution, faces, broadcast UI, and phrase fit before editing.
 - [ ] Word-level transcript exists, and every cut matches the spoken phrase.
 - [ ] 70% of the strongest work is in the first 30 seconds. No strong clip was saved for the end.

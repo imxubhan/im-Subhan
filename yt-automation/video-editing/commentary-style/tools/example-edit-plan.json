@@ -6,7 +6,67 @@
   "verified_sources": [],
   "workflow": {
     "fact_locked_beat_sheet": true,
+    "creative_editing_outline_drafted": true,
+    "outline_before_heavy_downloads": true,
+    "outline_primary_and_backup_for_every_visual": true,
+    "outline_presented_for_user_review": true,
+    "user_approved_outline": true,
+    "user_explicitly_skipped_outline_review": false,
+    "assembled_or_rendered_before_outline_approval": false,
     "source_frame_audit": true
+  },
+  "creative_outline": {
+    "detail_first_30s": "beat_by_beat",
+    "detail_30s_to_2min": "key_beats",
+    "detail_rest": "section_blocks",
+    "prefer_small_account_unseen_primary": true,
+    "beats": [
+      {
+        "id": "open-speak-1",
+        "start": 1.8,
+        "end": 7.3,
+        "kind": "real_clip",
+        "primary": "Small-account TikTok clip of the player speaking after the match",
+        "backup": "Alternate angle of the same interview from a smaller Instagram account",
+        "added_value": "2.4s real crowd burst on matching narration"
+      },
+      {
+        "id": "match-broll-1",
+        "start": 8.0,
+        "end": 12.0,
+        "kind": "broll",
+        "primary": "Unseen courtside clip of the same point from a small fan account",
+        "backup": "Clean matching B-roll of the same player from another angle",
+        "added_value": "Emphasis text NO. 15 on the ranking line"
+      },
+      {
+        "id": "speak-break-1",
+        "start": 14.0,
+        "end": 25.0,
+        "kind": "real_clip",
+        "primary": "Small-account podcast clip of the coach explaining the deeper reason",
+        "backup": "Verified social photo of the coach with a smooth Ken Burns zoom",
+        "added_value": "Screen break with a related still while the speaking audio continues"
+      },
+      {
+        "id": "star-still-1",
+        "start": 42.0,
+        "end": 46.0,
+        "kind": "still",
+        "primary": "Verified social photo of the main star from a small account",
+        "backup": "Alternate verified photo of the same star with Ken Burns zoom-out",
+        "added_value": "Smooth center zoom-in on the still"
+      },
+      {
+        "id": "rest-coach-block",
+        "start": 130.0,
+        "end": 180.0,
+        "kind": "section_block",
+        "primary": "Coach or analyst speaking clip that pays off the deeper reason",
+        "backup": "Familiar positive clip of the same player used for contrast, plus matching B-roll",
+        "added_value": "Pacing shift into the payoff after the curiosity gap"
+      }
+    ]
   },
   "retention": {
     "effort_first_30s_percent": 70,

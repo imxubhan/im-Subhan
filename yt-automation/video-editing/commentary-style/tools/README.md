@@ -44,7 +44,7 @@ python3 commentary-style/tools/verify_edit_plan.py path/to/edit-plan.json
 
 A passing plan must:
 
-- lock a fact-locked beat sheet and audit sourced frames before editing
+- lock a fact-locked beat sheet, draft a Creative Editing Outline with primary and backup targets, wait for approval, and audit sourced frames before editing
 - use no background music and no stock or synthetic sound effects
 - keep the real clip's ambient audio unmuted
 - take ambient bursts only from the real audio of the footage on screen
@@ -62,6 +62,7 @@ A passing plan must:
 - keep most shots free of floating overlays, and avoid robotic alternating layouts
 - put 70% of effort on the first 30 seconds and not save a strong clip for the end
 - extract and inspect frames from every cut, and not deliver the first unchecked render
+- draft a Creative Editing Outline with 70/20/10 detail, a primary target and backup for every planned visual, and user approval unless review was explicitly skipped
 
 See `example-edit-plan.json` for the expected shape.
 
